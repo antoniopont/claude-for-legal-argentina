@@ -109,6 +109,14 @@
       "author": {
         "name": "Thomson Reuters"
       }
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": "./external_plugins/ui-ux-pro-max-skill",
+      "description": "Professional UI/UX design intelligence. 67 styles, 161 palettes, 57 font pairings, 25 charts, 15 stacks (React, Next.js, Vue, Svelte, Astro, SwiftUI, React Native, Flutter, Tailwind, shadcn/ui, Nuxt, Jetpack Compose). Covers buttons, modals, navbars, sidebars, cards, tables, forms, and charts. Styles include glassmorphism, claymorphism, minimalism, brutalism, neumorphism, bento grid, dark mode, and more.",
+      "author": {
+        "name": "nextlevelbuilder"
+      }
     }
   ]
 }
