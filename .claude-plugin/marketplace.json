@@ -117,6 +117,70 @@
       "author": {
         "name": "nextlevelbuilder"
       }
+    },
+    {
+      "name": "threejs-webgl",
+      "source": "./external_plugins/threejs-webgl",
+      "description": "Comprehensive Three.js skill for building interactive 3D scenes, WebGL/WebGPU applications, product configurators, 3D visualizations, and immersive web experiences. Triggers on Three.js, 3D rendering, scenes, cameras, meshes, materials, lights, animations, textures, or WebGL/WebGPU rendering.",
+      "author": {
+        "name": "Claude Design Skillstack"
+      }
+    },
+    {
+      "name": "gsap-scrolltrigger",
+      "source": "./external_plugins/gsap-scrolltrigger",
+      "description": "GSAP and ScrollTrigger skill for web animations, scroll-driven experiences, timelines, tweens, scroll-triggered animations, pinning, scrubbing, parallax effects, and animating DOM, SVG, Canvas, WebGL, or Three.js elements.",
+      "author": {
+        "name": "Claude Design Skillstack"
+      }
+    },
+    {
+      "name": "react-three-fiber",
+      "source": "./external_plugins/react-three-fiber",
+      "description": "React Three Fiber (R3F) skill for building declarative 3D scenes in React apps. Ideal for product configurators, portfolios, games, data visualization, and immersive web experiences with component-based architecture.",
+      "author": {
+        "name": "Claude Design Skillstack"
+      }
+    },
+    {
+      "name": "core-3d-animation",
+      "source": "./external_plugins/core-3d-animation",
+      "description": "Bundle: complete core 3D and animation stack — Three.js, GSAP ScrollTrigger, React Three Fiber, Framer Motion, and Babylon.js. 5 skills with agents, commands, and starter projects.",
+      "author": {
+        "name": "Claude Design Skillstack"
+      }
+    },
+    {
+      "name": "extended-3d-scroll",
+      "source": "./external_plugins/extended-3d-scroll",
+      "description": "Bundle: extended 3D graphics and smooth-scroll stack — A-Frame/WebXR, lightweight 3D effects (Zdog/Vanta/Vanilla-Tilt), PlayCanvas, PixiJS 2D, Locomotive Scroll, and Barba.js page transitions. 6 skills.",
+      "author": {
+        "name": "Claude Design Skillstack"
+      }
+    },
+    {
+      "name": "animation-components",
+      "source": "./external_plugins/animation-components",
+      "description": "Bundle: animation and component libraries — React Spring physics, Magic UI / React Bits animated components, AOS scroll reveals, Anime.js timeline animations, and Lottie. 5 skills.",
+      "author": {
+        "name": "Claude Design Skillstack"
+      }
+    },
+    {
+      "name": "authoring-motion",
+      "source": "./external_plugins/authoring-motion",
+      "description": "Bundle: professional 3D authoring and motion pipeline — Blender-to-web export, Spline visual 3D editor, Rive interactive state-machine animations, and Substance 3D PBR texturing. 4 skills.",
+      "author": {
+        "name": "Claude Design Skillstack"
+      }
+    },
+    {
+      "name": "meta-skills",
+      "source": "./external_plugins/meta-skills",
+      "description": "Bundle: meta-level integration patterns and modern web design — cross-library architecture for Three.js/GSAP/R3F/Motion/React Spring stacks, plus 2024-2025 web design trends and principles. 2 skills.",
+      "author": {
+        "name": "Claude Design Skillstack"
+      }
     }
   ]
 }
