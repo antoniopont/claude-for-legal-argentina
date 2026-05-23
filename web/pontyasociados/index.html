@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#080503">
+<title>Pont y Asociados — Estudio Jurídico · Buenos Aires</title>
+<meta name="description" content="Estudio jurídico de excelencia en Buenos Aires. Derecho civil, comercial, laboral, societario y administrativo bajo derecho argentino.">
+<meta property="og:title" content="Pont y Asociados — Estudio Jurídico">
+<meta property="og:description" content="Derecho argentino. Precisión jurídica. Resultados concretos.">
+<meta property="og:url" content="https://www.pontyasociados.com.ar">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<style>
+/* ─── RESET & TOKENS ──────────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; -webkit-font-smoothing:antialiased; }
+
+:root {
+  --ink:      #060402;
+  --mah-1:    #0f0804;
+  --mah-2:    #180d06;
+  --mah-3:    #241508;
+  --mah-4:    #3a220d;
+  --mah-5:    #4e2e12;
+  --wood:     #6b3f1a;
+  --amber-dk: #9a6a14;
+  --amber:    #c4892a;
+  --amber-l:  #d4aa60;
+  --gold:     #eec86a;
+  --cream:    #ede5d0;
+  --parch:    #f4edda;
+  --white:    #faf6ef;
+  --lamp:     #1c4a1c;
+  --lamp-g:   rgba(70,170,50,.12);
+  --ff-s:     'Cormorant Garamond', Georgia, serif;
+  --ff-b:     'Inter', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; background: var(--ink); overflow-x: hidden; }
+
+body {
+  font-family: var(--ff-b);
+  background: var(--ink);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+/* ─── PROGRESS BAR ───────────────────────────────────────── */
+#pgbar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--amber-dk), var(--gold));
+  z-index: 2000;
+  transition: width .1s linear;
+}
+
+/* ─── LOADER ─────────────────────────────────────────────── */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--ink);
+  z-index: 9999;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 20px;
+}
+
+.ld-icon { opacity: 0; transform: translateY(8px); }
+
+.ld-line {
+  width: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--amber), transparent);
+}
+
+.ld-name {
+  font-family: var(--ff-s);
+  font-size: clamp(1.3rem, 5vw, 2rem);
+  font-weight: 400;
+  letter-spacing: .3em;
+  color: var(--amber-l);
+  text-transform: uppercase;
+  opacity: 0;
+}
+
+.ld-sub {
+  font-family: var(--ff-b);
+  font-size: .62rem;
+  font-weight: 300;
+  letter-spacing: .45em;
+  color: var(--amber);
+  text-transform: uppercase;
+  opacity: 0;
+}
+
+/* ─── NAV ────────────────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 500;
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background .5s, padding .4s, border-color .5s;
+  border-bottom: 1px solid transparent;
+}
+
+nav.scrolled {
+  background: rgba(6,4,2,.96);
+  backdrop-filter: blur(14px);
+  padding: 14px 28px;
+  border-bottom-color: rgba(196,137,42,.12);
+}
+
+.nav-logo {
+  font-family: var(--ff-s);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: .25em;
+  color: var(--amber-l);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex; gap: 36px; list-style: none;
+}
+
+.nav-links a {
+  font-size: .62rem; font-weight: 400;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(237,229,208,.65);
+  text-decoration: none;
+  transition: color .3s;
+}
+
+.nav-links a:hover { color: var(--amber-l); }
+
+.nav-burger {
+  display: none; flex-direction: column;
+  gap: 5px; cursor: pointer; padding: 4px;
+  background: none; border: none;
+}
+
+.nav-burger span {
+  width: 22px; height: 1px;
+  background: var(--amber-l);
+  transition: all .35s;
+  display: block;
+}
+
+.nav-burger.open span:nth-child(1) { transform: rotate(45deg) translate(4px,4px); }
+.nav-burger.open span:nth-child(2) { opacity: 0; }
+.nav-burger.open span:nth-child(3) { transform: rotate(-45deg) translate(4px,-4px); }
+
+@media (max-width: 680px) {
+  .nav-links {
+    display: none; position: fixed; inset: 0;
+    background: rgba(6,4,2,.98);
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 44px; z-index: 490;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { font-size: .85rem; letter-spacing: .22em; color: var(--cream); }
+  .nav-burger { display: flex; z-index: 510; }
+}
+
+/* ─── HERO ───────────────────────────────────────────────── */
+#hero {
+  position: relative;
+  height: 100svh;
+  min-height: 620px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+
+/* CSS Bookshelves (the full-wall library aesthetic) */
+.lib-wall {
+  position: absolute; inset: 0;
+  will-change: transform;
+
+  /* Layer 1: vignette */
+  /* Layer 2: lamp glow (bottom-left green) */
+  /* Layer 3: ambient amber warm light */
+  /* Layer 4: shelf under-lighting strips */
+  /* Layer 5: book spines repeating pattern */
+  /* Layer 6: mahogany dark base */
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 60%, transparent 30%, rgba(6,4,2,.92) 100%),
+    radial-gradient(ellipse 30% 40% at 14% 72%, rgba(60,140,40,.09) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 22% 55%, rgba(196,137,42,.06) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 35% at 78% 58%, rgba(196,137,42,.05) 0%, transparent 50%),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px, transparent 143px,
+      rgba(230,160,50,.22) 143px, rgba(255,195,70,.28) 147px,
+      rgba(200,140,40,.14) 151px, transparent 158px,
+      transparent 286px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #5a1818 0px,  #5a1818 11px,
+      #3c0f0f 11px, #3c0f0f 12px,
+      #8a1e1e 12px, #8a1e1e 18px,
+      #3c0f0f 18px, #3c0f0f 19px,
+      #183040 19px, #183040 31px,
+      #0f1e2d 31px, #0f1e2d 32px,
+      #2c471a 32px, #2c471a 44px,
+      #1c3010 44px, #1c3010 45px,
+      #483a0c 45px, #483a0c 58px,
+      #30280a 30px, #30280a 30px,
+      #30280a 58px, #30280a 59px,
+      #1a1a3c 59px, #1a1a3c 72px,
+      #101028 72px, #101028 73px,
+      #5a2c18 73px, #5a2c18 86px,
+      #3c1c10 86px, #3c1c10 87px,
+      #2c1848 87px, #2c1848 100px,
+      #1c1030 100px, #1c1030 101px,
+      #481828 101px, #481828 114px,
+      #300f1a 114px, #300f1a 115px
+    ),
+    linear-gradient(175deg, #0a0603 0%, #150b04 35%, #1a0e06 65%, #100804 100%);
+}
+
+/* Structural shelf edges + vertical dividers */
+.lib-wall::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px, transparent 150px,
+      rgba(25,12,4,.95) 150px, rgba(25,12,4,.95) 163px,
+      rgba(70,38,12,.4) 163px, rgba(70,38,12,.4) 166px,
+      transparent 166px, transparent 296px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px, transparent 114px,
+      rgba(18,9,3,.9) 114px, rgba(18,9,3,.9) 120px,
+      rgba(60,35,10,.25) 120px, rgba(60,35,10,.25) 122px,
+      transparent 122px, transparent 228px
+    );
+}
+
+/* Shimmer: subtle ambient light sweep */
+.lib-shimmer {
+  position: absolute; inset: 0;
+  background: linear-gradient(105deg,
+    transparent 40%,
+    rgba(196,137,42,.025) 50%,
+    transparent 60%
+  );
+  animation: shimmer 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes shimmer {
+  0%,100% { opacity:.4; transform: translateX(-8%); }
+  50%      { opacity:1;  transform: translateX(8%);  }
+}
+
+/* Floor fade */
+.lib-floor {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 42%;
+  background: linear-gradient(to bottom,
+    transparent 0%,
+    rgba(6,4,2,.55) 35%,
+    rgba(6,4,2,.92) 75%,
+    var(--ink) 100%
+  );
+  z-index: 2;
+}
+
+/* Herringbone parquet at very bottom */
+.lib-parquet {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 26%;
+  opacity: .18;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      var(--mah-5) 0px, var(--mah-5) 14px,
+      var(--mah-4) 14px, var(--mah-4) 16px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      var(--mah-4) 0px, var(--mah-4) 14px,
+      var(--mah-5) 14px, var(--mah-5) 16px
+    );
+  z-index: 1;
+  mask-image: linear-gradient(to top, black 20%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, black 20%, transparent 100%);
+}
+
+/* Green lamp glow */
+.lib-lamp {
+  position: absolute;
+  bottom: 22%; left: 10%;
+  width: 220px; height: 220px;
+  background: radial-gradient(ellipse at center,
+    rgba(60,150,40,.13) 0%,
+    rgba(50,130,30,.06) 45%,
+    transparent 70%
+  );
+  filter: blur(22px);
+  z-index: 3;
+  animation: lamp-breathe 4s ease-in-out infinite;
+}
+
+@keyframes lamp-breathe {
+  0%,100% { opacity:.7; transform: scale(1); }
+  50%      { opacity:1;  transform: scale(1.08); }
+}
+
+/* Film grain */
+.lib-grain {
+  position: absolute; inset: 0; z-index: 4;
+  opacity: .025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  pointer-events: none;
+  animation: grain-shift 2s steps(2) infinite;
+}
+
+@keyframes grain-shift {
+  0%   { background-position:  0  0; }
+  25%  { background-position: 40px -30px; }
+  50%  { background-position: -20px 40px; }
+  75%  { background-position: 30px 20px; }
+  100% { background-position:  0  0; }
+}
+
+/* Dust motes */
+.dust { position: absolute; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+
+.mote {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(196,137,42,.5);
+  animation: mote-rise linear infinite;
+}
+
+@keyframes mote-rise {
+  0%   { transform: translateY(100vh) translateX(0); opacity: 0; }
+  8%   { opacity: 1; }
+  92%  { opacity: .4; }
+  100% { transform: translateY(-40px) translateX(var(--dx)); opacity: 0; }
+}
+
+/* Hero content */
+.hero-body {
+  position: relative; z-index: 10;
+  text-align: center;
+  padding: 28px 24px;
+  max-width: 680px;
+}
+
+.h-eyebrow {
+  font-family: var(--ff-b);
+  font-size: .6rem; font-weight: 400;
+  letter-spacing: .5em; text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 22px;
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  opacity: 0; transform: translateY(12px);
+}
+
+.h-eyebrow::before,
+.h-eyebrow::after {
+  content: ''; flex: 0 0 28px; height: 1px;
+  background: var(--amber);
+}
+
+.h-title {
+  font-family: var(--ff-s);
+  font-size: clamp(3.8rem, 13vw, 7.5rem);
+  font-weight: 300;
+  line-height: .92;
+  letter-spacing: .04em;
+  color: var(--white);
+  margin-bottom: 26px;
+  opacity: 0; transform: translateY(22px);
+}
+
+.h-title em {
+  display: block;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--amber-l);
+  font-size: .72em;
+  letter-spacing: .08em;
+  margin-top: 6px;
+}
+
+.h-rule {
+  width: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--amber), transparent);
+  margin: 0 auto 26px;
+}
+
+.h-tagline {
+  font-family: var(--ff-s);
+  font-size: clamp(1rem, 3.2vw, 1.22rem);
+  font-weight: 300; font-style: italic;
+  color: rgba(237,229,208,.7);
+  margin-bottom: 44px;
+  line-height: 1.6;
+  opacity: 0; transform: translateY(14px);
+}
+
+.h-cta {
+  display: inline-flex; align-items: center; gap: 14px;
+  padding: 15px 34px;
+  border: 1px solid rgba(196,137,42,.45);
+  color: var(--amber-l);
+  text-decoration: none;
+  font-family: var(--ff-b);
+  font-size: .68rem; font-weight: 400;
+  letter-spacing: .24em; text-transform: uppercase;
+  transition: background .35s, border-color .35s, gap .35s;
+  opacity: 0;
+}
+
+.h-cta:hover { background: rgba(196,137,42,.08); border-color: var(--amber-l); gap: 20px; }
+
+.h-cta svg { transition: transform .35s; }
+.h-cta:hover svg { transform: translateX(4px); }
+
+/* Scroll indicator */
+.scroll-hint {
+  position: absolute; bottom: 32px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  opacity: 0;
+}
+
+.scroll-hint span {
+  font-family: var(--ff-b);
+  font-size: .58rem; font-weight: 300;
+  letter-spacing: .35em; text-transform: uppercase;
+  color: rgba(196,137,42,.6);
+}
+
+.scroll-line {
+  width: 1px; height: 38px;
+  background: linear-gradient(to bottom, var(--amber), transparent);
+  animation: scroll-drop 1.8s ease-in-out infinite;
+}
+
+@keyframes scroll-drop {
+  0%   { transform: scaleY(0); transform-origin: top;    opacity: 1; }
+  49%  { transform: scaleY(1); transform-origin: top;    opacity: 1; }
+  50%  { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
+  100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+}
+
+/* ─── SHARED SECTION STYLES ──────────────────────────────── */
+.sec-inner { max-width: 780px; margin: 0 auto; padding: 110px 28px; }
+
+.sec-label {
+  font-family: var(--ff-b);
+  font-size: .58rem; font-weight: 400;
+  letter-spacing: .5em; text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 18px;
+  display: flex; align-items: center; gap: 16px;
+  opacity: 0; transform: translateY(20px);
+}
+
+.sec-label::before {
+  content: ''; flex: 0 0 28px; height: 1px; background: var(--amber);
+}
+
+.sec-title {
+  font-family: var(--ff-s);
+  font-size: clamp(2.4rem, 8vw, 4.2rem);
+  font-weight: 400; line-height: 1.05;
+  color: var(--white);
+  margin-bottom: 28px;
+  opacity: 0; transform: translateY(24px);
+}
+
+.sec-title em { font-style: italic; color: var(--amber-l); }
+
+.sec-rule {
+  width: 50px; height: 1px;
+  background: linear-gradient(90deg, var(--amber), transparent);
+  margin-bottom: 40px;
+  opacity: 0;
+}
+
+.sec-text {
+  font-family: var(--ff-s);
+  font-size: clamp(1.05rem, 2.8vw, 1.25rem);
+  font-weight: 300; line-height: 1.85;
+  color: rgba(237,229,208,.72);
+  opacity: 0; transform: translateY(18px);
+}
+
+.fade-up { opacity: 0; transform: translateY(28px); }
+
+/* ─── AMBER STRIP (between sections) ─────────────────────── */
+.amber-strip {
+  width: 100%; height: 5px;
+  background: linear-gradient(90deg,
+    transparent 2%, rgba(196,137,42,.18) 18%,
+    rgba(255,200,70,.32) 50%,
+    rgba(196,137,42,.18) 82%, transparent 98%
+  );
+}
+
+/* ─── ABOUT ──────────────────────────────────────────────── */
+#about {
+  background: linear-gradient(180deg,
+    var(--ink) 0%, var(--mah-1) 40%, var(--mah-2) 100%
+  );
+}
+
+.about-cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 52px;
+}
+
+@media (min-width: 560px) {
+  .about-cols { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+.a-stat {
+  border-left: 1px solid rgba(196,137,42,.28);
+  padding-left: 22px;
+  opacity: 0; transform: translateY(22px);
+}
+
+.a-stat-n {
+  font-family: var(--ff-s);
+  font-size: 2.6rem; font-weight: 300;
+  color: var(--amber-l); line-height: 1;
+  margin-bottom: 7px;
+}
+
+.a-stat-l {
+  font-family: var(--ff-b);
+  font-size: .58rem; font-weight: 300;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(237,229,208,.42);
+}
+
+.medallion {
+  margin-top: 70px;
+  display: flex; align-items: center; gap: 22px;
+  padding: 28px;
+  border: 1px solid rgba(196,137,42,.14);
+  background: rgba(196,137,42,.03);
+  opacity: 0; transform: translateY(22px);
+}
+
+.medallion-icon {
+  flex: 0 0 48px;
+  color: rgba(196,137,42,.45);
+}
+
+.medallion-text {
+  font-family: var(--ff-s);
+  font-size: 1rem; font-weight: 300; font-style: italic;
+  color: rgba(237,229,208,.55);
+  line-height: 1.65;
+}
+
+/* ─── PRACTICE AREAS ─────────────────────────────────────── */
+#practice {
+  background: linear-gradient(180deg, var(--mah-2) 0%, var(--mah-3) 100%);
+  overflow: hidden;
+}
+
+.practice-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-top: 60px;
+  border: 1px solid rgba(196,137,42,.1);
+  background: rgba(196,137,42,.06);
+  gap: 1px;
+  overflow: hidden;
+}
+
+@media (min-width: 580px) {
+  .practice-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.pr-item {
+  background: var(--mah-2);
+  padding: 38px 28px 34px;
+  position: relative; overflow: hidden;
+  cursor: default;
+  transition: background .4s;
+}
+
+.pr-item::before {
+  content: ''; position: absolute;
+  bottom: 0; left: 0; width: 100%; height: 2px;
+  background: linear-gradient(90deg, var(--amber), transparent);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .45s;
+}
+
+.pr-item:hover { background: rgba(74,44,20,.55); }
+.pr-item:hover::before { transform: scaleX(1); }
+
+.pr-num {
+  font-family: var(--ff-s);
+  font-size: .8rem; font-weight: 300; font-style: italic;
+  color: rgba(196,137,42,.35);
+  letter-spacing: .15em;
+  margin-bottom: 14px;
+}
+
+.pr-name {
+  font-family: var(--ff-s);
+  font-size: clamp(1.25rem, 4vw, 1.65rem);
+  font-weight: 400;
+  color: var(--white); line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.pr-desc {
+  font-family: var(--ff-s);
+  font-size: .9rem; font-weight: 300; font-style: italic;
+  color: rgba(237,229,208,.4);
+  line-height: 1.6;
+}
+
+.pr-arr {
+  position: absolute; top: 38px; right: 28px;
+  color: rgba(196,137,42,.28);
+  font-size: 1.1rem;
+  transition: transform .3s, color .3s;
+}
+
+.pr-item:hover .pr-arr { transform: translateX(5px); color: var(--amber); }
+
+/* ─── QUOTE INTERLUDE ─────────────────────────────────────── */
+#quote {
+  background: var(--mah-3);
+  position: relative; overflow: hidden;
+}
+
+#quote::before {
+  content: '"';
+  position: absolute; top: -60px; left: -10px;
+  font-family: var(--ff-s);
+  font-size: clamp(18rem, 50vw, 32rem);
+  color: rgba(196,137,42,.025);
+  line-height: 1; pointer-events: none;
+}
+
+#quote .sec-inner {
+  padding: 110px 28px;
+  display: flex; flex-direction: column; align-items: center;
+}
+
+.q-text {
+  font-family: var(--ff-s);
+  font-size: clamp(1.55rem, 5vw, 2.7rem);
+  font-weight: 300; font-style: italic;
+  line-height: 1.45; text-align: center;
+  color: var(--parch);
+  max-width: 660px; margin-bottom: 36px;
+  opacity: 0; transform: translateY(22px);
+}
+
+.q-attr {
+  font-family: var(--ff-b);
+  font-size: .6rem; font-weight: 300;
+  letter-spacing: .35em; text-transform: uppercase;
+  color: var(--amber);
+  opacity: 0;
+}
+
+/* ─── CONTACT ────────────────────────────────────────────── */
+#contact {
+  background: linear-gradient(180deg, var(--mah-3) 0%, var(--mah-2) 25%, var(--ink) 100%);
+}
+
+.contact-grid {
+  display: grid; gap: 64px;
+  margin-top: 60px;
+}
+
+@media (min-width: 700px) {
+  .contact-grid { grid-template-columns: 1fr 1fr; gap: 80px; }
+}
+
+.ci-block { display: flex; flex-direction: column; gap: 30px; }
+
+.ci-row { display: flex; flex-direction: column; gap: 5px; }
+
+.ci-label {
+  font-family: var(--ff-b);
+  font-size: .58rem; font-weight: 400;
+  letter-spacing: .3em; text-transform: uppercase;
+  color: var(--amber);
+}
+
+.ci-val {
+  font-family: var(--ff-s);
+  font-size: 1.05rem; font-weight: 300;
+  color: var(--cream); line-height: 1.5;
+}
+
+.ci-val a { color: var(--cream); text-decoration: none; transition: color .3s; }
+.ci-val a:hover { color: var(--amber-l); }
+
+.ci-badge {
+  margin-top: 10px;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 12px 18px;
+  border: 1px solid rgba(196,137,42,.2);
+  background: rgba(196,137,42,.04);
+}
+
+.ci-badge-text {
+  font-family: var(--ff-s);
+  font-size: .95rem; font-weight: 300; font-style: italic;
+  color: var(--amber-l);
+}
+
+/* Form */
+.cf { display: flex; flex-direction: column; gap: 18px; }
+
+.fg { display: flex; flex-direction: column; gap: 7px; }
+
+.fg label {
+  font-family: var(--ff-b);
+  font-size: .58rem; font-weight: 400;
+  letter-spacing: .25em; text-transform: uppercase;
+  color: var(--amber);
+}
+
+.fg input,
+.fg textarea,
+.fg select {
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(196,137,42,.18);
+  color: var(--cream);
+  padding: 14px 16px;
+  font-family: var(--ff-s);
+  font-size: 1rem; font-weight: 300;
+  outline: none;
+  transition: border-color .3s, background .3s;
+  width: 100%;
+  -webkit-appearance: none;
+  border-radius: 0;
+}
+
+.fg input::placeholder,
+.fg textarea::placeholder { color: rgba(237,229,208,.25); }
+
+.fg input:focus,
+.fg textarea:focus,
+.fg select:focus {
+  border-color: rgba(196,137,42,.5);
+  background: rgba(196,137,42,.03);
+}
+
+.fg textarea { resize: vertical; min-height: 110px; }
+
+.fg select option { background: var(--mah-2); color: var(--cream); }
+
+.cf-btn {
+  align-self: flex-start;
+  padding: 16px 40px;
+  background: transparent;
+  border: 1px solid rgba(196,137,42,.4);
+  color: var(--amber-l);
+  font-family: var(--ff-b);
+  font-size: .68rem; font-weight: 400;
+  letter-spacing: .28em; text-transform: uppercase;
+  cursor: pointer;
+  transition: background .35s, border-color .35s, letter-spacing .35s;
+}
+
+.cf-btn:hover {
+  background: rgba(196,137,42,.09);
+  border-color: var(--amber-l);
+  letter-spacing: .36em;
+}
+
+.cf-btn.sent { color: var(--gold); border-color: rgba(238,200,106,.4); }
+
+/* ─── FOOTER ─────────────────────────────────────────────── */
+footer {
+  background: var(--ink);
+  border-top: 1px solid rgba(196,137,42,.1);
+  padding: 56px 28px 48px;
+  text-align: center;
+}
+
+.ft-logo {
+  font-family: var(--ff-s);
+  font-size: 1.3rem; font-weight: 300;
+  letter-spacing: .35em; text-transform: uppercase;
+  color: var(--amber-l);
+  margin-bottom: 12px;
+}
+
+.ft-tag {
+  font-family: var(--ff-s);
+  font-size: .85rem; font-weight: 300; font-style: italic;
+  color: rgba(237,229,208,.28);
+  margin-bottom: 36px;
+}
+
+.ft-links {
+  display: flex; justify-content: center; flex-wrap: wrap;
+  gap: 20px 36px; list-style: none;
+  margin-bottom: 40px;
+}
+
+.ft-links a {
+  font-family: var(--ff-b);
+  font-size: .58rem; font-weight: 300;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(237,229,208,.28);
+  text-decoration: none;
+  transition: color .3s;
+}
+
+.ft-links a:hover { color: var(--amber); }
+
+.ft-copy {
+  font-family: var(--ff-b);
+  font-size: .58rem; font-weight: 300;
+  color: rgba(237,229,208,.18);
+  letter-spacing: .1em;
+}
+
+/* ─── MOBILE SPECIFIC ────────────────────────────────────── */
+@media (max-width: 440px) {
+  .h-title { letter-spacing: .02em; }
+  .sec-inner { padding: 80px 22px; }
+  .pr-item { padding: 30px 22px 26px; }
+}
+
+/* ─── REDUCED MOTION ─────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Progress -->
+<div id="pgbar"></div>
+
+<!-- ─── LOADER ──────────────────────────────────────────── -->
+<div id="loader" role="status" aria-label="Cargando">
+  <svg class="ld-icon" width="48" height="56" viewBox="0 0 48 56" fill="none" aria-hidden="true">
+    <line x1="24" y1="2"  x2="24" y2="54" stroke="#c4892a" stroke-width="1.2"/>
+    <line x1="24" y1="2"  x2="2"  y2="2"  stroke="#c4892a" stroke-width="1.2"/>
+    <line x1="24" y1="2"  x2="46" y2="2"  stroke="#c4892a" stroke-width="1.2"/>
+    <line x1="2"  y1="2"  x2="2"  y2="22" stroke="#c4892a" stroke-width="1.2"/>
+    <line x1="46" y1="2"  x2="46" y2="22" stroke="#c4892a" stroke-width="1.2"/>
+    <ellipse cx="2"  cy="27" rx="5" ry="5" stroke="#c4892a" stroke-width="1.2"/>
+    <ellipse cx="46" cy="27" rx="5" ry="5" stroke="#c4892a" stroke-width="1.2"/>
+    <line x1="1"  y1="54" x2="47" y2="54" stroke="#c4892a" stroke-width="1.2"/>
+  </svg>
+  <div class="ld-line"  id="ldLine"></div>
+  <div class="ld-name"  id="ldName">Pont y Asociados</div>
+  <div class="ld-sub"   id="ldSub">Estudio Jurídico · Buenos Aires</div>
+</div>
+
+<!-- ─── NAV ─────────────────────────────────────────────── -->
+<nav id="mainNav" aria-label="Navegación principal">
+  <a href="#hero" class="nav-logo" aria-label="Inicio">P&amp;A</a>
+  <ul class="nav-links" id="navLinks" role="list">
+    <li><a href="#about"    onclick="closeNav()">El Estudio</a></li>
+    <li><a href="#practice" onclick="closeNav()">Práctica</a></li>
+    <li><a href="#contact"  onclick="closeNav()">Contacto</a></li>
+  </ul>
+  <button class="nav-burger" id="navBurger" onclick="toggleNav()" aria-label="Menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────────────────── -->
+<section id="hero" aria-label="Inicio">
+  <div class="lib-wall"    id="libWall"    aria-hidden="true"></div>
+  <div class="lib-shimmer" aria-hidden="true"></div>
+  <div class="lib-parquet" aria-hidden="true"></div>
+  <div class="lib-floor"   aria-hidden="true"></div>
+  <div class="lib-lamp"    aria-hidden="true"></div>
+  <div class="lib-grain"   aria-hidden="true"></div>
+  <div class="dust"        id="dust"       aria-hidden="true"></div>
+
+  <div class="hero-body">
+    <p class="h-eyebrow"  id="hEyebrow">Buenos Aires · Argentina</p>
+    <h1 class="h-title"   id="hTitle">Pont<em>y Asociados</em></h1>
+    <div class="h-rule"   id="hRule"></div>
+    <p class="h-tagline"  id="hTagline">Derecho argentino. Precisión jurídica. Resultados concretos.</p>
+    <a href="#contact" class="h-cta" id="hCta">
+      Consulta sin cargo
+      <svg width="18" height="8" viewBox="0 0 18 8" fill="none" aria-hidden="true">
+        <path d="M0 4H16M16 4L12 1M16 4L12 7" stroke="currentColor" stroke-width="1.1"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+    <span>Desplazá</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ────────────────────────────────────────────── -->
+<div class="amber-strip" aria-hidden="true"></div>
+<section id="about" aria-labelledby="about-title">
+  <div class="sec-inner">
+    <p class="sec-label fade-up">El Estudio</p>
+    <h2 class="sec-title fade-up" id="about-title">
+      Tradición jurídica<br><em>al servicio del cliente</em>
+    </h2>
+    <div class="sec-rule fade-up"></div>
+    <p class="sec-text fade-up">
+      Pont y Asociados es un estudio jurídico radicado en Buenos Aires con foco
+      en derecho privado argentino. Combinamos rigor técnico con comprensión real
+      del caso y del negocio del cliente. Cada expediente y cada contrato reciben
+      atención personal y criterio propio — no fórmulas genéricas.
+    </p>
+    <p class="sec-text fade-up" style="margin-top:22px;">
+      Operamos bajo derecho continental argentino: CCCN, LCT, LGS, CPCCN y la
+      normativa particular de cada fuero. Sin supuestos no verificados. Sin
+      jurisprudencia sin respaldo. Sin retórica.
+    </p>
+
+    <div class="about-cols">
+      <div class="a-stat fade-up">
+        <div class="a-stat-n">CABA</div>
+        <div class="a-stat-l">Jurisdicción principal</div>
+      </div>
+      <div class="a-stat fade-up">
+        <div class="a-stat-n">Nac.</div>
+        <div class="a-stat-l">Fueros federales y comerciales</div>
+      </div>
+      <div class="a-stat fade-up">
+        <div class="a-stat-n">PBA</div>
+        <div class="a-stat-l">Provincia de Buenos Aires</div>
+      </div>
+    </div>
+
+    <div class="medallion fade-up">
+      <svg class="medallion-icon" width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="1"/>
+        <path d="M24 8v32M8 24h32M14 14l20 20M34 14L14 34" stroke="currentColor" stroke-width=".8" opacity=".4"/>
+        <circle cx="24" cy="24" r="6" stroke="currentColor" stroke-width="1"/>
+      </svg>
+      <p class="medallion-text">
+        Primera consulta sin cargo. Diagnóstico claro antes de cualquier decisión.
+        El cliente sabe exactamente cuál es su posición antes de comprometerse.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRACTICE ──────────────────────────────────────────── -->
+<div class="amber-strip" aria-hidden="true"></div>
+<section id="practice" aria-labelledby="practice-title">
+  <div class="sec-inner" style="padding-bottom:24px;">
+    <p class="sec-label fade-up">Áreas de práctica</p>
+    <h2 class="sec-title fade-up" id="practice-title">
+      Derecho que<br><em>conocemos a fondo</em>
+    </h2>
+  </div>
+
+  <div style="max-width:780px; margin:0 auto; padding:0 28px 110px;">
+    <div class="practice-grid" role="list">
+
+      <div class="pr-item fade-up" role="listitem">
+        <div class="pr-num">I.</div>
+        <div class="pr-name">Contratos y<br>Obligaciones</div>
+        <div class="pr-desc">Revisión, redacción y litigio contractual bajo CCCN. NDA, servicios, locación, compraventa, agencia.</div>
+        <span class="pr-arr" aria-hidden="true">→</span>
+      </div>
+
+      <div class="pr-item fade-up" role="listitem">
+        <div class="pr-num">II.</div>
+        <div class="pr-name">Derecho<br>Laboral</div>
+        <div class="pr-desc">LCT, despidos, liquidaciones, accidentes de trabajo, sindicatos, CCT y registro laboral.</div>
+        <span class="pr-arr" aria-hidden="true">→</span>
+      </div>
+
+      <div class="pr-item fade-up" role="listitem">
+        <div class="pr-num">III.</div>
+        <div class="pr-name">Derecho<br>Societario</div>
+        <div class="pr-desc">LGS, constitución de sociedades, M&amp;A, due diligence, pactos de accionistas e IGJ.</div>
+        <span class="pr-arr" aria-hidden="true">→</span>
+      </div>
+
+      <div class="pr-item fade-up" role="listitem">
+        <div class="pr-num">IV.</div>
+        <div class="pr-name">Derecho<br>Administrativo</div>
+        <div class="pr-desc">Recursos administrativos, responsabilidad del Estado, contratación pública y empleo público.</div>
+        <span class="pr-arr" aria-hidden="true">→</span>
+      </div>
+
+      <div class="pr-item fade-up" role="listitem">
+        <div class="pr-num">V.</div>
+        <div class="pr-name">Derecho<br>Civil</div>
+        <div class="pr-desc">Daños y perjuicios, responsabilidad civil, prescripción, familia y sucesiones bajo CCCN.</div>
+        <span class="pr-arr" aria-hidden="true">→</span>
+      </div>
+
+      <div class="pr-item fade-up" role="listitem">
+        <div class="pr-num">VI.</div>
+        <div class="pr-name">Privacidad y<br>Datos Personales</div>
+        <div class="pr-desc">Ley 25.326, AAIP, habeas data, compliance de datos y procedimiento ante organismos.</div>
+        <span class="pr-arr" aria-hidden="true">→</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── QUOTE INTERLUDE ───────────────────────────────────── -->
+<div class="amber-strip" aria-hidden="true"></div>
+<section id="quote" aria-label="Filosofía del estudio">
+  <div class="sec-inner">
+    <p class="q-text fade-up">
+      "El buen abogado no busca más jurisprudencia que la que la causa necesita,
+      ni más argumentos que los que el caso puede sostener."
+    </p>
+    <p class="q-attr fade-up">Principio rector · Pont y Asociados</p>
+  </div>
+</section>
+
+<!-- ─── CONTACT ───────────────────────────────────────────── -->
+<div class="amber-strip" aria-hidden="true"></div>
+<section id="contact" aria-labelledby="contact-title">
+  <div class="sec-inner">
+    <p class="sec-label fade-up">Contacto</p>
+    <h2 class="sec-title fade-up" id="contact-title">
+      Hablemos de<br><em>tu caso</em>
+    </h2>
+    <div class="sec-rule fade-up"></div>
+
+    <div class="contact-grid">
+
+      <div class="ci-block fade-up">
+        <div class="ci-row">
+          <span class="ci-label">Dirección</span>
+          <span class="ci-val">Buenos Aires, Argentina</span>
+        </div>
+        <div class="ci-row">
+          <span class="ci-label">Email</span>
+          <span class="ci-val">
+            <a href="mailto:contacto@pontyasociados.com.ar">contacto@pontyasociados.com.ar</a>
+          </span>
+        </div>
+        <div class="ci-row">
+          <span class="ci-label">Sitio web</span>
+          <span class="ci-val">
+            <a href="https://www.pontyasociados.com.ar">www.pontyasociados.com.ar</a>
+          </span>
+        </div>
+        <div class="ci-row">
+          <span class="ci-label">Horario de atención</span>
+          <span class="ci-val">Lunes a viernes · 9 a 19 h</span>
+        </div>
+        <div class="ci-badge">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="8" stroke="#c4892a" stroke-width="1"/>
+            <path d="M6 9l2 2 4-4" stroke="#c4892a" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          <span class="ci-badge-text">Primera consulta sin cargo</span>
+        </div>
+      </div>
+
+      <form class="cf fade-up" id="cf" novalidate aria-label="Formulario de contacto">
+        <div class="fg">
+          <label for="fn">Nombre completo</label>
+          <input type="text" id="fn" name="nombre" autocomplete="name" required>
+        </div>
+        <div class="fg">
+          <label for="fe">Email</label>
+          <input type="email" id="fe" name="email" autocomplete="email" required>
+        </div>
+        <div class="fg">
+          <label for="ft">Teléfono (opcional)</label>
+          <input type="tel" id="ft" name="telefono" autocomplete="tel">
+        </div>
+        <div class="fg">
+          <label for="fa">Área de consulta</label>
+          <select id="fa" name="area">
+            <option value="">Seleccioná un área</option>
+            <option>Contratos y Obligaciones</option>
+            <option>Derecho Laboral</option>
+            <option>Derecho Societario</option>
+            <option>Derecho Administrativo</option>
+            <option>Derecho Civil</option>
+            <option>Privacidad y Datos Personales</option>
+            <option>Otra consulta</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="fm">Descripción breve</label>
+          <textarea id="fm" name="mensaje" placeholder="Contanos brevemente tu situación..."></textarea>
+        </div>
+        <button type="submit" class="cf-btn" id="cfBtn">Enviar consulta →</button>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────────────────────── -->
+<footer>
+  <div class="ft-logo">Pont y Asociados</div>
+  <div class="ft-tag">Estudio Jurídico · Buenos Aires · Argentina</div>
+  <ul class="ft-links" role="list">
+    <li><a href="#about">El Estudio</a></li>
+    <li><a href="#practice">Práctica</a></li>
+    <li><a href="#contact">Contacto</a></li>
+    <li><a href="mailto:contacto@pontyasociados.com.ar">Email</a></li>
+  </ul>
+  <p class="ft-copy">© 2026 Pont y Asociados · Todos los derechos reservados · pontyasociados.com.ar</p>
+</footer>
+
+<!-- ─── SCRIPTS ───────────────────────────────────────────── -->
+<script>
+(function () {
+  'use strict';
+
+  /* ── Dust particles ─────────────────────────────────────── */
+  const dustEl = document.getElementById('dust');
+  for (let i = 0; i < 22; i++) {
+    const m = document.createElement('div');
+    m.className = 'mote';
+    const s = Math.random() * 2.2 + .8;
+    m.style.cssText = [
+      `left:${Math.random()*100}%`,
+      `width:${s}px`, `height:${s}px`,
+      `--dx:${(Math.random()-.5)*55}px`,
+      `animation-duration:${Math.random()*14+9}s`,
+      `animation-delay:-${Math.random()*18}s`,
+      `opacity:${Math.random()*.35+.1}`
+    ].join(';');
+    dustEl.appendChild(m);
+  }
+
+  /* ── Nav ────────────────────────────────────────────────── */
+  window.toggleNav = function () {
+    const ul  = document.getElementById('navLinks');
+    const btn = document.getElementById('navBurger');
+    const open = ul.classList.toggle('open');
+    btn.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+  };
+  window.closeNav = function () {
+    document.getElementById('navLinks').classList.remove('open');
+    document.getElementById('navBurger').classList.remove('open');
+    document.getElementById('navBurger').setAttribute('aria-expanded', 'false');
+  };
+
+  /* ── Scroll: progress + nav ──────────────────────────────── */
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+    document.getElementById('pgbar').style.width = pct + '%';
+    document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 70);
+  }, { passive: true });
+
+  /* ── Smooth anchor scroll ────────────────────────────────── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      const el = document.querySelector(id);
+      if (!el) return;
+      e.preventDefault();
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 58, behavior: 'smooth' });
+    });
+  });
+
+  /* ── Form ────────────────────────────────────────────────── */
+  document.getElementById('cf').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const btn = document.getElementById('cfBtn');
+    btn.textContent = 'Consulta enviada ✓';
+    btn.classList.add('sent');
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Enviar consulta →';
+      btn.classList.remove('sent');
+      btn.disabled = false;
+      this.reset();
+    }, 4000);
+  });
+
+  /* ── GSAP init (after DOM + scripts ready) ───────────────── */
+  function initGSAP() {
+    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+      setTimeout(initGSAP, 80);
+      return;
+    }
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* ── Loader sequence ──── */
+    const ltl = gsap.timeline({
+      onComplete() {
+        gsap.to('#loader', {
+          opacity: 0, duration: .9, delay: .25,
+          onComplete() {
+            document.getElementById('loader').style.display = 'none';
+            revealHero();
+            initScrollAnim();
+          }
+        });
+      }
+    });
+
+    ltl
+      .to('.ld-icon',  { opacity:1, y:0,  duration:.7, ease:'power2.out' })
+      .to('#ldLine',   { width:110,        duration:.75, ease:'power2.out' }, '-=.3')
+      .to('#ldName',   { opacity:1, y:0,  duration:.6,  ease:'power2.out' }, '-=.25')
+      .to('#ldSub',    { opacity:1,        duration:.5,  ease:'power2.out' }, '-=.15')
+      .to({}, { duration: 1.1 });
+
+    /* ── Hero entrance ───── */
+    function revealHero() {
+      gsap.timeline()
+        .fromTo('#libWall',  { scale:1.12, filter:'brightness(.5)' },
+                             { scale:1,    filter:'brightness(1)',  duration:2.2, ease:'power2.out' })
+        .to('#hEyebrow',     { opacity:1, y:0, duration:.7, ease:'power2.out' }, '-=1.6')
+        .to('#hTitle',       { opacity:1, y:0, duration:.9, ease:'power2.out' }, '-=.5')
+        .to('#hRule',        { width:'100%', opacity:1, duration:.6             }, '-=.4')
+        .to('#hTagline',     { opacity:1, y:0, duration:.7, ease:'power2.out'  }, '-=.35')
+        .to('#hCta',         { opacity:1, y:0, duration:.6                     }, '-=.3')
+        .to('#scrollHint',   { opacity:1,      duration:.5                     }, '-=.1');
+    }
+
+    /* ── Hero parallax on scroll ── */
+    gsap.to('#libWall', {
+      scrollTrigger: {
+        trigger: '#hero',
+        start: 'top top', end: 'bottom top',
+        scrub: 1.2
+      },
+      yPercent: 22,
+      scale: 1.08,
+      filter: 'brightness(.55)',
+      ease: 'none'
+    });
+
+    /* ── Scroll reveal for .fade-up elements ── */
+    function initScrollAnim() {
+      gsap.utils.toArray('.fade-up').forEach(el => {
+        gsap.to(el, {
+          scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none none' },
+          opacity: 1, y: 0,
+          duration: .85, ease: 'power2.out'
+        });
+      });
+
+      /* practice items: stagger by column */
+      gsap.utils.toArray('.pr-item').forEach((el, i) => {
+        gsap.fromTo(el,
+          { opacity: 0, x: i % 2 === 0 ? -22 : 22 },
+          {
+            scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: 'play none none none' },
+            opacity: 1, x: 0,
+            duration: .7, delay: (i % 2) * .1, ease: 'power2.out'
+          }
+        );
+      });
+
+      /* about stats cascade */
+      gsap.utils.toArray('.a-stat').forEach((el, i) => {
+        gsap.to(el, {
+          scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none none' },
+          opacity: 1, y: 0, duration: .7, delay: i * .12, ease: 'power2.out'
+        });
+      });
+    }
+  }
+
+  /* Start GSAP after page load */
+  if (document.readyState === 'complete') { initGSAP(); }
+  else { window.addEventListener('load', initGSAP); }
+
+})();
+</script>
+</body>
+</html>
