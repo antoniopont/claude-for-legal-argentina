@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pont Estudio Jurídico — Estrategia legal de alto impacto. Cobranzas, litigios, negociaciones, sucesiones y compliance en Argentina." />
+  <meta property="og:title" content="Pont | Estudio Jurídico" />
+  <meta property="og:description" content="Diseñamos estrategias jurídicas que combinan análisis profundo, rigor técnico y ejecución precisa." />
+  <title>Pont | Estudio Jurídico</title>
+
+  <!-- Tailwind config BEFORE CDN -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: { DEFAULT: '#c9a96e', dark: '#b8945a', light: '#d4b483' },
+            carbon: '#1a1a1a',
+            muted: '#6b6b6b',
+            cream: '#faf9f7',
+            surface: '#fefefe',
+          },
+          fontFamily: {
+            serif: ['"Palatino Linotype"', 'Palatino', '"Book Antiqua"', 'serif'],
+            sans: ['Calibri', '"Segoe UI"', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <style>
+    /* Scroll-reveal animations */
+    [data-anim] {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1) var(--d, 0s),
+                  transform 0.7s cubic-bezier(0.16,1,0.3,1) var(--d, 0s);
+    }
+    [data-anim].in { opacity: 1; transform: none; }
+    [data-anim="left"] { transform: translateX(-20px); }
+    [data-anim="left"].in { transform: none; }
+    [data-anim="right"] { transform: translateX(20px); }
+    [data-anim="right"].in { transform: none; }
+    [data-anim="scale"] { transform: scale(0.96); opacity: 0; }
+    [data-anim="scale"].in { opacity: 1; transform: none; }
+
+    /* Navbar scrolled state */
+    #navbar { transition: background 0.3s, box-shadow 0.3s; }
+    #navbar.scrolled { background: rgba(254,254,254,0.92); backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(201,169,110,0.15); }
+
+    /* Hairline card */
+    .card {
+      background: white;
+      border: 1px solid rgba(201,169,110,0.18);
+      border-radius: 10px;
+      padding: 1.5rem;
+      transition: box-shadow 0.3s, border-color 0.3s, transform 0.3s;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+    .card:hover {
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      border-color: rgba(201,169,110,0.5);
+      transform: translateY(-2px);
+    }
+
+    /* Buttons */
+    .btn-gold {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.75rem 1.5rem; background: #c9a96e; color: white;
+      border-radius: 8px; font-size: 0.875rem; font-weight: 500;
+      transition: background 0.2s, box-shadow 0.2s; min-height: 44px;
+      font-family: Calibri, 'Segoe UI', system-ui, sans-serif;
+      text-decoration: none; border: none; cursor: pointer;
+    }
+    .btn-gold:hover { background: #b8945a; box-shadow: 0 4px 16px rgba(201,169,110,0.35); }
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.75rem 1.5rem; background: transparent; color: #b8945a;
+      border: 1px solid #c9a96e; border-radius: 8px; font-size: 0.875rem; font-weight: 500;
+      transition: background 0.2s; min-height: 44px;
+      font-family: Calibri, 'Segoe UI', system-ui, sans-serif;
+      text-decoration: none; cursor: pointer;
+    }
+    .btn-outline:hover { background: rgba(201,169,110,0.08); }
+
+    /* Gold line */
+    .gold-line { display: block; width: 2.5rem; height: 1px; background: #c9a96e; margin-bottom: 1.5rem; }
+
+    /* Section eyebrow */
+    .eyebrow { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: #c9a96e; font-weight: 500; display: block; margin-bottom: 1rem; font-family: Calibri, 'Segoe UI', system-ui, sans-serif; }
+
+    /* Hero 3D rings animation */
+    @keyframes spin-slow { to { transform: rotate(360deg); } }
+    @keyframes spin-rev { to { transform: rotate(-360deg); } }
+    .ring-outer { animation: spin-slow 8s linear infinite; }
+    .ring-middle { animation: spin-rev 5s linear infinite; }
+
+    /* FAQ accordion */
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s cubic-bezier(0.16,1,0.3,1); }
+    .faq-item.open .faq-answer { max-height: 300px; }
+    .faq-plus { transition: transform 0.25s; }
+    .faq-item.open .faq-plus { transform: rotate(45deg); }
+
+    /* Método progress bar */
+    #metodo-bar {
+      width: 2px; background: #c9a96e;
+      transform-origin: top; transform: scaleY(0);
+      transition: transform 0.1s linear;
+    }
+
+    /* Mobile menu */
+    #mobile-menu {
+      display: none; position: fixed; inset: 0; top: 64px;
+      background: rgba(254,254,254,0.98); backdrop-filter: blur(12px);
+      z-index: 40; overflow-y: auto;
+    }
+    #mobile-menu.open { display: block; }
+
+    /* Focus visible */
+    *:focus-visible { outline: 2px solid #c9a96e; outline-offset: 3px; border-radius: 4px; }
+
+    /* Skip link */
+    .skip-link { position: absolute; top: -40px; left: 0; background: #c9a96e; color: white; padding: 8px 16px; z-index: 9999; transition: top 0.2s; font-size: 0.875rem; }
+    .skip-link:focus { top: 0; }
+
+    /* Scroll indicator */
+    @keyframes bounce-dot { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+    .scroll-dot { animation: bounce-dot 1.8s ease-in-out infinite; }
+
+    /* Input focus */
+    .form-input:focus { border-color: #c9a96e; box-shadow: 0 0 0 3px rgba(201,169,110,0.15); outline: none; }
+
+    /* Form input base */
+    .form-input { width: 100%; padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid rgba(201,169,110,0.25); background: white; font-size: 0.875rem; color: #1a1a1a; font-family: Calibri, 'Segoe UI', system-ui, sans-serif; transition: border-color 0.2s, box-shadow 0.2s; }
+
+    /* Testimonial stars */
+    .star-fill { color: #c9a96e; fill: #c9a96e; }
+
+    /* prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* Dark CTA section h2 */
+    #cta-final h2 { color: white; }
+
+    /* Heading serif global */
+    h1, h2, h3, h4 {
+      font-family: "Palatino Linotype", Palatino, "Book Antiqua", serif;
+    }
+
+    /* Body font global */
+    body {
+      font-family: Calibri, "Segoe UI", system-ui, sans-serif;
+    }
+
+    /* Cobranzas highlight card */
+    .card-highlight {
+      border: 2px solid rgba(201,169,110,0.55);
+      box-shadow: 0 4px 24px rgba(201,169,110,0.15), 0 2px 12px rgba(0,0,0,0.05);
+    }
+    .card-highlight:hover {
+      box-shadow: 0 8px 32px rgba(201,169,110,0.25), 0 8px 32px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body class="bg-surface text-carbon antialiased">
+
+  <!-- Skip link -->
+  <a href="#main-content" class="skip-link">Ir al contenido principal</a>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 h-16 bg-surface/90" role="navigation" aria-label="Navegación principal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 flex-shrink-0" aria-label="PONT Estudio Jurídico - inicio">
+        <span class="font-serif text-2xl tracking-wider text-carbon font-semibold">PONT</span>
+        <span class="hidden sm:block h-5 w-px bg-gold/40"></span>
+        <span class="hidden sm:block text-xs tracking-widest uppercase text-muted font-sans" style="font-variant: small-caps; letter-spacing: 0.15em;">Estudio Jurídico</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden lg:flex items-center gap-8" role="menubar">
+        <a href="#nosotros" class="nav-link text-sm text-muted hover:text-carbon transition-colors relative group" role="menuitem">
+          Nosotros
+          <span class="absolute -bottom-1 left-0 w-0 h-px bg-gold transition-all duration-200 group-hover:w-full"></span>
+        </a>
+        <a href="#areas" class="nav-link text-sm text-muted hover:text-carbon transition-colors relative group" role="menuitem">
+          Áreas
+          <span class="absolute -bottom-1 left-0 w-0 h-px bg-gold transition-all duration-200 group-hover:w-full"></span>
+        </a>
+        <a href="#metodo" class="nav-link text-sm text-muted hover:text-carbon transition-colors relative group" role="menuitem">
+          Método
+          <span class="absolute -bottom-1 left-0 w-0 h-px bg-gold transition-all duration-200 group-hover:w-full"></span>
+        </a>
+        <a href="#cobranzas" class="nav-link text-sm text-muted hover:text-carbon transition-colors relative group" role="menuitem">
+          Cobranzas
+          <span class="absolute -bottom-1 left-0 w-0 h-px bg-gold transition-all duration-200 group-hover:w-full"></span>
+        </a>
+        <a href="#diferenciales" class="nav-link text-sm text-muted hover:text-carbon transition-colors relative group" role="menuitem">
+          Diferenciales
+          <span class="absolute -bottom-1 left-0 w-0 h-px bg-gold transition-all duration-200 group-hover:w-full"></span>
+        </a>
+        <a href="#faq" class="nav-link text-sm text-muted hover:text-carbon transition-colors relative group" role="menuitem">
+          FAQ
+          <span class="absolute -bottom-1 left-0 w-0 h-px bg-gold transition-all duration-200 group-hover:w-full"></span>
+        </a>
+      </div>
+
+      <!-- Desktop CTA -->
+      <a href="#contacto" class="hidden lg:inline-flex btn-gold text-sm px-5 py-2.5">Consultar</a>
+
+      <!-- Hamburger -->
+      <button
+        id="menu-btn"
+        class="lg:hidden flex items-center justify-center w-11 h-11 rounded-lg text-carbon hover:bg-gold/10 transition-colors"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <i data-lucide="menu" style="width:20px;height:20px;"></i>
+        <i data-lucide="x" style="width:20px;height:20px;display:none;"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       MOBILE MENU
+  ============================================================ -->
+  <div id="mobile-menu" role="dialog" aria-label="Menú de navegación móvil">
+    <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col gap-1">
+      <a href="#nosotros" class="nav-link py-4 border-b border-gold/10 text-base text-carbon hover:text-gold transition-colors">Nosotros</a>
+      <a href="#areas" class="nav-link py-4 border-b border-gold/10 text-base text-carbon hover:text-gold transition-colors">Áreas</a>
+      <a href="#metodo" class="nav-link py-4 border-b border-gold/10 text-base text-carbon hover:text-gold transition-colors">Método</a>
+      <a href="#cobranzas" class="nav-link py-4 border-b border-gold/10 text-base text-carbon hover:text-gold transition-colors">Cobranzas</a>
+      <a href="#diferenciales" class="nav-link py-4 border-b border-gold/10 text-base text-carbon hover:text-gold transition-colors">Diferenciales</a>
+      <a href="#faq" class="nav-link py-4 border-b border-gold/10 text-base text-carbon hover:text-gold transition-colors">FAQ</a>
+      <div class="mt-6">
+        <a href="#contacto" class="nav-link btn-gold w-full text-center">Consultar ahora</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MAIN CONTENT
+  ============================================================ -->
+  <main id="main-content">
+
+    <!-- ============================================================
+         HERO
+    ============================================================ -->
+    <section id="hero" class="min-h-screen pt-16 flex items-center" style="background: linear-gradient(160deg, #faf9f7 0%, #fefefe 50%, #f5f2ed 100%);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20 lg:py-24">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+          <!-- Left -->
+          <div>
+            <span class="eyebrow" data-anim>Estrategia legal de alto impacto</span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl leading-tight text-carbon mb-6" data-anim style="--d:0.1s">
+              Protección patrimonial <em style="color:#c9a96e" class="not-italic">inteligente.</em>
+            </h1>
+            <p class="text-base sm:text-lg text-muted leading-relaxed mb-10 max-w-xl" data-anim style="--d:0.2s">
+              Diseñamos estrategias jurídicas que combinan análisis profundo, rigor técnico y ejecución precisa. Transformamos conflictos complejos en resultados concretos.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 mb-14" data-anim style="--d:0.3s">
+              <a href="#contacto" class="btn-gold">
+                <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+                Diagnóstico estratégico
+              </a>
+              <a href="#areas" class="btn-outline">
+                Áreas de práctica
+              </a>
+            </div>
+
+            <!-- Trust Stats -->
+            <div class="flex gap-10 sm:gap-16" data-anim style="--d:0.4s">
+              <div>
+                <div class="font-serif text-3xl text-carbon font-semibold">350+</div>
+                <div class="text-xs uppercase tracking-widest text-muted mt-1">Casos</div>
+              </div>
+              <div class="w-px bg-gold/20"></div>
+              <div>
+                <div class="font-serif text-3xl text-carbon font-semibold">24h</div>
+                <div class="text-xs uppercase tracking-widest text-muted mt-1">Respuesta</div>
+              </div>
+              <div class="w-px bg-gold/20"></div>
+              <div>
+                <div class="font-serif text-3xl text-carbon font-semibold">12+</div>
+                <div class="text-xs uppercase tracking-widest text-muted mt-1">Años</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right — 3D Placeholder -->
+          <div class="flex flex-col items-center" data-anim="right" style="--d:0.2s">
+            <div class="w-full max-w-lg aspect-square rounded-xl flex flex-col items-center justify-center relative overflow-hidden"
+                 style="background: linear-gradient(135deg, #faf9f7, #f5f2ed, #faf9f7); border: 1px solid rgba(201,169,110,0.2); border-radius: 12px;">
+
+              <!-- Rings -->
+              <div class="relative flex items-center justify-center" style="width:192px;height:192px;">
+                <!-- Outer ring -->
+                <div class="ring-outer absolute inset-0 rounded-full" style="border: 1px solid rgba(201,169,110,0.25); box-shadow: 0 0 0 1px rgba(201,169,110,0.08);"></div>
+                <!-- Middle ring -->
+                <div class="ring-middle absolute" style="width:140px;height:140px;border: 1px solid rgba(201,169,110,0.35); border-radius: 9999px; border-top-color: rgba(201,169,110,0.7);"></div>
+                <!-- Inner circle -->
+                <div class="relative z-10 w-20 h-20 rounded-full flex items-center justify-center" style="background: rgba(201,169,110,0.1); border: 1px solid rgba(201,169,110,0.3);">
+                  <span class="font-serif text-4xl font-semibold" style="color:#c9a96e;">P</span>
+                </div>
+              </div>
+
+              <!-- Caption -->
+              <p class="text-xs text-muted/50 mt-8 text-center px-6" style="font-family: Calibri, system-ui, sans-serif;">
+                Escena 3D Spline — insertar URL en SPLINE_SCENE_URL
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="flex flex-col items-center mt-16 gap-2 opacity-50">
+          <span class="text-xs tracking-widest uppercase text-muted" style="font-size:0.65rem;">Explorar</span>
+          <div class="scroll-dot w-px h-8 bg-gold/50 rounded-full"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         NOSOTROS
+    ============================================================ -->
+    <section id="nosotros" class="py-20 md:py-28 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+          <!-- Left -->
+          <div>
+            <span class="eyebrow" data-anim="left">Quiénes somos</span>
+            <h2 class="text-3xl sm:text-4xl text-carbon mb-5 leading-snug" data-anim="left" style="--d:0.1s">
+              Asesoramiento jurídico de alto impacto
+            </h2>
+            <span class="gold-line" data-anim="left" style="--d:0.15s"></span>
+            <p class="text-base text-muted leading-relaxed" data-anim="left" style="--d:0.2s">
+              En un mercado donde muchos Estudios Jurídicos ofrecen respuestas genéricas, Pont trabaja con arquitectura legal a medida: diagnóstico preciso, estrategia sustentable y ejecución enfocada en proteger valor, reducir riesgo y acelerar decisiones con seguridad jurídica.
+            </p>
+          </div>
+
+          <!-- Right — Metrics Grid -->
+          <div class="grid grid-cols-2 gap-4">
+            <div class="card text-center" data-anim="scale" style="--d:0.1s">
+              <div class="font-serif text-4xl text-carbon font-semibold mb-2">350+</div>
+              <div class="text-xs uppercase tracking-widest text-muted">Casos gestionados</div>
+            </div>
+            <div class="card text-center" data-anim="scale" style="--d:0.2s">
+              <div class="font-serif text-4xl text-carbon font-semibold mb-2">24h</div>
+              <div class="text-xs uppercase tracking-widest text-muted">Primera respuesta</div>
+            </div>
+            <div class="card text-center" data-anim="scale" style="--d:0.3s">
+              <div class="font-serif text-4xl text-carbon font-semibold mb-2">95%</div>
+              <div class="text-xs uppercase tracking-widest text-muted">Estrategias personalizadas</div>
+            </div>
+            <div class="card text-center" data-anim="scale" style="--d:0.4s">
+              <div class="font-serif text-4xl text-carbon font-semibold mb-2">12+</div>
+              <div class="text-xs uppercase tracking-widest text-muted">Años de práctica</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ÁREAS DE PRÁCTICA
+    ============================================================ -->
+    <section id="areas" class="py-20 md:py-28 bg-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Header -->
+        <div class="max-w-2xl mb-14">
+          <span class="eyebrow" data-anim>Áreas de práctica</span>
+          <h2 class="text-3xl sm:text-4xl text-carbon mb-4 leading-snug" data-anim style="--d:0.1s">
+            No improvisamos, hacemos lo que sabemos.
+          </h2>
+          <p class="text-base text-muted leading-relaxed" data-anim style="--d:0.2s">
+            Cada práctica responde a una necesidad real de nuestros clientes, con enfoque en resultado, control de riesgo y previsibilidad jurídica.
+          </p>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Cobranzas -->
+          <div class="card flex flex-col" data-anim="scale" style="--d:0.05s">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4 flex-shrink-0"
+                 style="background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.25);">
+              <i data-lucide="scale" style="width:18px;height:18px;color:#c9a96e;stroke-width:1.5;"></i>
+            </div>
+            <h3 class="text-lg text-carbon font-semibold mb-2">Cobranzas</h3>
+            <p class="text-sm text-muted leading-relaxed flex-1">
+              Recupero integral con enfoque jurídico-comercial para aumentar la cobrabilidad sin deteriorar relaciones estratégicas. Alianza con Veraz | Equifax.
+            </p>
+            <a href="#cobranzas" class="mt-4 text-sm font-medium" style="color:#c9a96e;">Ver más →</a>
+          </div>
+
+          <!-- Litigios -->
+          <div class="card flex flex-col" data-anim="scale" style="--d:0.1s">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4 flex-shrink-0"
+                 style="background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.25);">
+              <i data-lucide="gavel" style="width:18px;height:18px;color:#c9a96e;stroke-width:1.5;"></i>
+            </div>
+            <h3 class="text-lg text-carbon font-semibold mb-2">Litigios</h3>
+            <p class="text-sm text-muted leading-relaxed flex-1">
+              Representación y defensa en conflictos judiciales y extrajudiciales. Táctica procesal enfocada en resultado y control de riesgo en todos los fueros.
+            </p>
+            <a href="#contacto" class="mt-4 text-sm font-medium" style="color:#c9a96e;">Ver más →</a>
+          </div>
+
+          <!-- Negociaciones -->
+          <div class="card flex flex-col" data-anim="scale" style="--d:0.15s">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4 flex-shrink-0"
+                 style="background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.25);">
+              <i data-lucide="handshake" style="width:18px;height:18px;color:#c9a96e;stroke-width:1.5;"></i>
+            </div>
+            <h3 class="text-lg text-carbon font-semibold mb-2">Negociaciones</h3>
+            <p class="text-sm text-muted leading-relaxed flex-1">
+              Acuerdos sólidos con criterios objetivos, cláusulas de protección y mecanismos de cumplimiento para dar previsibilidad al negocio.
+            </p>
+            <a href="#contacto" class="mt-4 text-sm font-medium" style="color:#c9a96e;">Ver más →</a>
+          </div>
+
+          <!-- Sucesiones -->
+          <div class="card flex flex-col" data-anim="scale" style="--d:0.2s">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4 flex-shrink-0"
+                 style="background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.25);">
+              <i data-lucide="heart" style="width:18px;height:18px;color:#c9a96e;stroke-width:1.5;"></i>
+            </div>
+            <h3 class="text-lg text-carbon font-semibold mb-2">Sucesiones</h3>
+            <p class="text-sm text-muted leading-relaxed flex-1">
+              Procesos sucesorios con sensibilidad familiar y estrategia patrimonial para evitar conflictos, demoras y pérdida de valor de los activos.
+            </p>
+            <a href="#contacto" class="mt-4 text-sm font-medium" style="color:#c9a96e;">Ver más →</a>
+          </div>
+
+          <!-- Plan Patrimonial -->
+          <div class="card flex flex-col" data-anim="scale" style="--d:0.25s">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4 flex-shrink-0"
+                 style="background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.25);">
+              <i data-lucide="building-2" style="width:18px;height:18px;color:#c9a96e;stroke-width:1.5;"></i>
+            </div>
+            <h3 class="text-lg text-carbon font-semibold mb-2">Plan patrimonial</h3>
+            <p class="text-sm text-muted leading-relaxed flex-1">
+              Estructuramos la transmisión de activos con soluciones legales defendibles que minimizan contingencias fiscales y costos futuros.
+            </p>
+            <a href="#contacto" class="mt-4 text-sm font-medium" style="color:#c9a96e;">Ver más →</a>
+          </div>
+
+          <!-- Compliance -->
+          <div class="card flex flex-col" data-anim="scale" style="--d:0.3s">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4 flex-shrink-0"
+                 style="background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.25);">
+              <i data-lucide="shield-check" style="width:18px;height:18px;color:#c9a96e;stroke-width:1.5;"></i>
+            </div>
+            <h3 class="text-lg text-carbon font-semibold mb-2">Compliance</h3>
+            <p class="text-sm text-muted leading-relaxed flex-1">
+              Auditamos procesos y construimos protocolos con trazabilidad para anticipar exposición regulatoria y blindar decisiones críticas de la organización.
+            </p>
+            <a href="#contacto" class="mt-4 text-sm font-medium" style="color:#c9a96e;">Ver más →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONDUCCIÓN
+    ============================================================ -->
+    <section id="conduccion" class="py-20 md:py-28" style="background: linear-gradient(135deg, #faf9f7 0%, #f0ece4 100%);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+          <!-- Left — Quote -->
+          <div data-anim="left">
+            <i data-lucide="quote" style="width:40px;height:40px;color:#c9a96e;stroke-width:1;margin-bottom:1.5rem;"></i>
+            <blockquote class="text-2xl sm:text-3xl text-carbon leading-snug mb-8 font-serif font-light">
+              "El Derecho exige un ejercicio minucioso, donde cada detalle puede incidir en el resultado."
+            </blockquote>
+            <!-- Person -->
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full flex items-center justify-center font-serif text-xl font-semibold flex-shrink-0"
+                   style="background: rgba(201,169,110,0.15); border: 1px solid rgba(201,169,110,0.35); color:#c9a96e;">B</div>
+              <div>
+                <div class="font-serif text-base text-carbon font-semibold">Benito Antonio Pont</div>
+                <div class="text-xs text-muted mt-0.5">Abogado Director &middot; +12 años de práctica</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right -->
+          <div data-anim="right" style="--d:0.15s">
+            <span class="gold-line"></span>
+            <p class="text-base text-muted leading-relaxed mb-8">
+              Su enfoque metódico, analítico y estratégico permite convertir escenarios complejos en hojas de ruta claras, con decisiones sustentadas y foco en resultados concretos.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="btn-outline">
+                <i data-lucide="linkedin" style="width:16px;height:16px;"></i>
+                LinkedIn
+              </a>
+              <a href="#" class="btn-outline">
+                <i data-lucide="file-text" style="width:16px;height:16px;"></i>
+                Curriculum
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MÉTODO
+    ============================================================ -->
+    <section id="metodo" class="py-20 md:py-28 bg-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-16 items-start">
+
+          <!-- Left — Sticky -->
+          <div class="lg:sticky lg:top-28">
+            <span class="eyebrow" data-anim>Cómo trabajamos</span>
+            <h2 class="text-3xl sm:text-4xl text-carbon mb-4 leading-snug" data-anim style="--d:0.1s">
+              Método de trabajo de alto rendimiento
+            </h2>
+            <p class="text-base text-muted leading-relaxed" data-anim style="--d:0.2s">
+              Nuestro proceso es claro, previsible y trazable. Cada etapa está pensada para aumentar la probabilidad de éxito y reducir la fricción operativa.
+            </p>
+
+            <!-- Progress bar (desktop only) -->
+            <div class="hidden lg:flex items-center gap-3 mt-10" data-anim style="--d:0.3s">
+              <div style="height:128px;width:2px;background:#f0ece6;border-radius:999px;overflow:hidden;position:relative;">
+                <div id="metodo-bar" style="position:absolute;top:0;left:0;width:100%;height:100%;background:#c9a96e;transform-origin:top;transform:scaleY(0);transition:transform 0.1s linear;"></div>
+              </div>
+              <span class="text-xs text-muted uppercase tracking-widest">Progreso</span>
+            </div>
+          </div>
+
+          <!-- Right — Steps -->
+          <div class="flex flex-col gap-0">
+
+            <!-- Step 01 -->
+            <div class="flex gap-6" data-anim style="--d:0.1s">
+              <div class="flex flex-col items-center">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 font-serif text-sm font-semibold"
+                     style="border:1px solid rgba(201,169,110,0.5);background:rgba(201,169,110,0.08);color:#c9a96e;">01</div>
+                <div class="w-px flex-1 my-2" style="background:rgba(201,169,110,0.2);min-height:40px;"></div>
+              </div>
+              <div class="pb-10">
+                <h3 class="text-lg text-carbon font-semibold mb-2">Diagnóstico</h3>
+                <p class="text-sm text-muted leading-relaxed">
+                  Identificamos el problema real, documentamos lo relevante y mapeamos el escenario completo antes de proponer acción alguna.
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 02 -->
+            <div class="flex gap-6" data-anim style="--d:0.2s">
+              <div class="flex flex-col items-center">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 font-serif text-sm font-semibold"
+                     style="border:1px solid rgba(201,169,110,0.5);background:rgba(201,169,110,0.08);color:#c9a96e;">02</div>
+                <div class="w-px flex-1 my-2" style="background:rgba(201,169,110,0.2);min-height:40px;"></div>
+              </div>
+              <div class="pb-10">
+                <h3 class="text-lg text-carbon font-semibold mb-2">Evaluación</h3>
+                <p class="text-sm text-muted leading-relaxed">
+                  Analizamos las acciones posibles determinando sus ventajas, desventajas, costos y probabilidad de éxito en cada alternativa.
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 03 -->
+            <div class="flex gap-6" data-anim style="--d:0.3s">
+              <div class="flex flex-col items-center">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 font-serif text-sm font-semibold"
+                     style="border:1px solid rgba(201,169,110,0.5);background:rgba(201,169,110,0.08);color:#c9a96e;">03</div>
+                <div class="w-px flex-1 my-2" style="background:rgba(201,169,110,0.2);min-height:40px;"></div>
+              </div>
+              <div class="pb-10">
+                <h3 class="text-lg text-carbon font-semibold mb-2">Producción</h3>
+                <p class="text-sm text-muted leading-relaxed">
+                  Ejecutamos el plan sustentado en argumentos técnicamente sólidos, con control preciso de cada paso del proceso.
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 04 -->
+            <div class="flex gap-6" data-anim style="--d:0.4s">
+              <div class="flex flex-col items-center">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 font-serif text-sm font-semibold"
+                     style="border:1px solid rgba(201,169,110,0.5);background:rgba(201,169,110,0.08);color:#c9a96e;">04</div>
+              </div>
+              <div class="pb-2">
+                <h3 class="text-lg text-carbon font-semibold mb-2">Seguimiento</h3>
+                <p class="text-sm text-muted leading-relaxed">
+                  Revisamos los resultados y ajustamos la estrategia ante cada variación, manteniendo trazabilidad total del avance.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         COBRANZAS
+    ============================================================ -->
+    <section id="cobranzas" class="py-20 md:py-28 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Header -->
+        <div class="max-w-2xl mb-14">
+          <span class="eyebrow" data-anim>Recupero de créditos</span>
+          <h2 class="text-3xl sm:text-4xl text-carbon mb-4 leading-snug" data-anim style="--d:0.1s">
+            Un proceso de recupero claro, firme y escalable
+          </h2>
+          <p class="text-base text-muted leading-relaxed" data-anim style="--d:0.2s">
+            Una de nuestras áreas de mayor dominio es la Gestión de Cobranzas, ya que contamos con una estructura abocada a cubrir todas las necesidades que demanda esta labor, sumando a ello alianzas estratégicas que posibilitan mejores resultados.
+          </p>
+        </div>
+
+        <!-- Stages Grid -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <!-- Etapa 01 -->
+          <div class="card flex flex-col" data-anim="scale" style="--d:0.05s">
+            <div class="text-xs uppercase tracking-widest mb-3" style="color:#c9a96e;font-weight:500;">Etapa 01</div>
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4"
+                 style="background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.25);">
+              <i data-lucide="search" style="width:18px;height:18px;color:#c9a96e;stroke-width:1.5;"></i>
+            </div>
+            <h3 class="text-base text-carbon font-semibold mb-2">Análisis</h3>
+            <p class="text-sm text-muted leading-relaxed flex-1">
+              Analizamos documentación, exigibilidad y prospección, desde una mirada jurídica, contable y financiera.
+            </p>
+          </div>
+
+          <!-- Etapa 02 — Highlighted -->
+          <div class="card card-highlight flex flex-col" data-anim="scale" style="--d:0.15s;">
+            <div class="text-xs uppercase tracking-widest mb-3" style="color:#c9a96e;font-weight:500;">Etapa 02</div>
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4"
+                 style="background:rgba(201,169,110,0.15);border:1px solid rgba(201,169,110,0.4);">
+              <i data-lucide="message-square" style="width:18px;height:18px;color:#c9a96e;stroke-width:1.5;"></i>
+            </div>
+            <h3 class="text-base text-carbon font-semibold mb-2">Gestión extrajudicial</h3>
+            <p class="text-sm text-muted leading-relaxed flex-1">
+              Activamos comunicaciones, enviamos intimaciones, generamos una negociación profesional y aplicamos herramientas de presión legítima. Contamos con una alianza estratégica que nos permite reportar deudores al Veraz | Equifax, afectando su Score Crediticio sin recurrir a la vía judicial.
+            </p>
+            <div class="mt-4 pt-4 border-t" style="border-color:rgba(201,169,110,0.2);">
+              <span class="text-xs font-medium" style="color:#c9a96e;">• Alianza Veraz | Equifax</span>
+            </div>
+          </div>
+
+          <!-- Etapa 03 -->
+          <div class="card flex flex-col" data-anim="scale" style="--d:0.25s">
+            <div class="text-xs uppercase tracking-widest mb-3" style="color:#c9a96e;font-weight:500;">Etapa 03</div>
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4"
+                 style="background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.25);">
+              <i data-lucide="check-circle" style="width:18px;height:18px;color:#c9a96e;stroke-width:1.5;"></i>
+            </div>
+            <h3 class="text-base text-carbon font-semibold mb-2">Acuerdo y seguimiento</h3>
+            <p class="text-sm text-muted leading-relaxed flex-1">
+              Formalizamos compromisos, controlamos vencimientos y monitoreamos el cumplimiento mediante conciliación de pago automática.
+            </p>
+          </div>
+
+          <!-- Etapa 04 -->
+          <div class="card flex flex-col" data-anim="scale" style="--d:0.35s">
+            <div class="text-xs uppercase tracking-widest mb-3" style="color:#c9a96e;font-weight:500;">Etapa 04</div>
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4"
+                 style="background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.25);">
+              <i data-lucide="gavel" style="width:18px;height:18px;color:#c9a96e;stroke-width:1.5;"></i>
+            </div>
+            <h3 class="text-base text-carbon font-semibold mb-2">Judicialización</h3>
+            <p class="text-sm text-muted leading-relaxed flex-1">
+              Si la instancia extrajudicial no alcanza, escalamos con continuidad jurídica y documental a la instancia judicial.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TESTIMONIOS
+    ============================================================ -->
+    <section id="testimonios" class="py-20 md:py-28 bg-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Header Centered -->
+        <div class="text-center max-w-xl mx-auto mb-14">
+          <span class="eyebrow" data-anim>Percepción de valor</span>
+          <h2 class="text-3xl sm:text-4xl text-carbon leading-snug" data-anim style="--d:0.1s">
+            Lo que destacan quienes confían en nosotros
+          </h2>
+        </div>
+
+        <!-- Testimonials Grid -->
+        <div class="grid md:grid-cols-3 gap-6">
+
+          <!-- Testimonial 1 -->
+          <div class="rounded-xl p-6 flex flex-col gap-4" style="background:#faf9f7;border:1px solid rgba(201,169,110,0.18);" data-anim="scale" style="--d:0.1s">
+            <!-- Stars -->
+            <div class="flex gap-1" aria-label="5 estrellas">
+              <i data-lucide="star" class="star-fill" style="width:14px;height:14px;"></i>
+              <i data-lucide="star" class="star-fill" style="width:14px;height:14px;"></i>
+              <i data-lucide="star" class="star-fill" style="width:14px;height:14px;"></i>
+              <i data-lucide="star" class="star-fill" style="width:14px;height:14px;"></i>
+              <i data-lucide="star" class="star-fill" style="width:14px;height:14px;"></i>
+            </div>
+            <blockquote class="text-sm text-muted leading-relaxed flex-1">
+              "Desde el primer análisis nos dieron claridad. Pudimos decidir rápido y sin esa incertidumbre que suele haber en estos temas. Realmente se nota la diferencia en cómo encaran las cosas."
+            </blockquote>
+            <div class="flex items-center gap-3 pt-2 border-t" style="border-color:rgba(201,169,110,0.12);">
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold font-serif flex-shrink-0"
+                   style="background:rgba(201,169,110,0.15);color:#c9a96e;">C</div>
+              <div>
+                <div class="text-xs font-medium text-carbon">Cliente corporativo</div>
+                <div class="text-xs text-muted">Servicios</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="rounded-xl p-6 flex flex-col gap-4" style="background:#faf9f7;border:1px solid rgba(201,169,110,0.18);" data-anim="scale" style="--d:0.2s">
+            <div class="flex gap-1" aria-label="5 estrellas">
+              <i data-lucide="star" class="star-fill" style="width:14px;height:14px;"></i>
+              <i data-lucide="star" class="star-fill" style="width:14px;height:14px;"></i>
+              <i data-lucide="star" class="star-fill" style="width:14px;height:14px;"></i>
+              <i data-lucide="star" class="star-fill" style="width:14px;height:14px;"></i>
+              <i data-lucide="star" class="star-fill" style="width:14px;height:14px;"></i>
+            </div>
+            <blockquote class="text-sm text-muted leading-relaxed flex-1">
+              "Fueron al punto desde el primer momento. Sin vueltas, con una estrategia clara y bien pensada. Se nota el nivel técnico en cada recomendación. Era justo lo que estábamos buscando."
+            </blockquote>
+            <div class="flex items-center gap-3 pt-2 border-t" style="border-color:rgba(201,169,110,0.12);">
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold font-serif flex-shrink-0"
+                   style="background:rgba(201,169,110,0.15);color:#c9a96e;">P</div>
+              <div>
+                <div class="text-xs font-medium text-carbon">Cliente PyME</div>
+                <div class="text-xs text-muted">Comercio</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="rounded-xl p-6 flex flex-col gap-4" style="background:#faf9f7;border:1px solid rgba(201,169,110,0.18);" data-anim="scale" style="--d:0.3s">
+            <div class="flex gap-1" aria-label="5 estrellas">
+              <i data-lucide="star" class="star-fill" style="width:14px;height:14px;"></i>
+              <i data-lucide="star" class="star-fill" style="width:14px;height:14px;"></i>
+              <i data-lucide="star" class="star-fill" style="width:14px;height:14px;"></i>
+              <i data-lucide="star" class="star-fill" style="width:14px;height:14px;"></i>
+              <i data-lucide="star" class="star-fill" style="width:14px;height:14px;"></i>
+            </div>
+            <blockquote class="text-sm text-muted leading-relaxed flex-1">
+              "Nos explicaron todo de forma simple, incluso cuestiones que eran bastante complejas. Siempre supimos dónde estábamos parados, y eso nos dio mucha tranquilidad."
+            </blockquote>
+            <div class="flex items-center gap-3 pt-2 border-t" style="border-color:rgba(201,169,110,0.12);">
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold font-serif flex-shrink-0"
+                   style="background:rgba(201,169,110,0.15);color:#c9a96e;">M</div>
+              <div>
+                <div class="text-xs font-medium text-carbon">Cliente particular</div>
+                <div class="text-xs text-muted">Patrimonio</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DIFERENCIALES
+    ============================================================ -->
+    <section id="diferenciales" class="py-20 md:py-28 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Header -->
+        <div class="max-w-2xl mb-14">
+          <span class="eyebrow" data-anim>Ventajas</span>
+          <h2 class="text-3xl sm:text-4xl text-carbon mb-4 leading-snug" data-anim style="--d:0.1s">
+            Lo que nos permite marcar la diferencia
+          </h2>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Diferencial 01 -->
+          <div class="card relative overflow-hidden" data-anim="scale" style="--d:0.1s">
+            <div class="absolute top-4 right-4 font-serif text-6xl font-bold select-none pointer-events-none" style="color:rgba(201,169,110,0.08);">01</div>
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4"
+                 style="background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.25);">
+              <i data-lucide="users" style="width:18px;height:18px;color:#c9a96e;stroke-width:1.5;"></i>
+            </div>
+            <h3 class="text-lg text-carbon font-semibold mb-2">Equipo interdisciplinario</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Trabajamos con un equipo profesional que integra perfiles jurídicos y contables, con experiencia real en conflictos patrimoniales y toma de decisiones complejas.
+            </p>
+          </div>
+
+          <!-- Diferencial 02 -->
+          <div class="card relative overflow-hidden" data-anim="scale" style="--d:0.2s">
+            <div class="absolute top-4 right-4 font-serif text-6xl font-bold select-none pointer-events-none" style="color:rgba(201,169,110,0.08);">02</div>
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4"
+                 style="background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.25);">
+              <i data-lucide="zap" style="width:18px;height:18px;color:#c9a96e;stroke-width:1.5;"></i>
+            </div>
+            <h3 class="text-lg text-carbon font-semibold mb-2">Alianzas estratégicas</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Operamos como asociados de Veraz | Equifax, lo que nos permite escalar la gestión, ejercer presión legítima y generar mejores condiciones de negociación.
+            </p>
+          </div>
+
+          <!-- Diferencial 03 -->
+          <div class="card relative overflow-hidden" data-anim="scale" style="--d:0.3s">
+            <div class="absolute top-4 right-4 font-serif text-6xl font-bold select-none pointer-events-none" style="color:rgba(201,169,110,0.08);">03</div>
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4"
+                 style="background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.25);">
+              <i data-lucide="eye" style="width:18px;height:18px;color:#c9a96e;stroke-width:1.5;"></i>
+            </div>
+            <h3 class="text-lg text-carbon font-semibold mb-2">Inteligencia de información</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Accedemos a múltiples fuentes de información y recursos OSINT para ubicar deudores, analizar su situación y diseñar estrategias efectivas con alto nivel de precisión.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FAQ
+    ============================================================ -->
+    <section id="faq" class="py-20 md:py-28 bg-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-16 items-start">
+
+          <!-- Left — Sticky header -->
+          <div class="lg:sticky lg:top-28">
+            <span class="eyebrow" data-anim>Preguntas frecuentes</span>
+            <h2 class="text-3xl sm:text-4xl text-carbon mb-4 leading-snug" data-anim style="--d:0.1s">
+              Respuestas para tomar mejores decisiones
+            </h2>
+            <p class="text-base text-muted leading-relaxed" data-anim style="--d:0.2s">
+              Si su consulta no está aquí, puede escribirnos directamente por WhatsApp o completar el formulario de contacto.
+            </p>
+          </div>
+
+          <!-- Right — Accordion -->
+          <div class="flex flex-col divide-y" style="border-top:1px solid rgba(201,169,110,0.15);border-bottom:1px solid rgba(201,169,110,0.15);" data-anim="right">
+
+            <!-- FAQ 1 -->
+            <div class="faq-item">
+              <button class="faq-trigger w-full flex items-center justify-between gap-4 py-5 text-left" aria-expanded="false">
+                <span class="text-sm font-medium text-carbon">¿Qué información conviene enviar en la primera consulta?</span>
+                <i data-lucide="plus" class="faq-plus flex-shrink-0" style="width:18px;height:18px;color:#c9a96e;"></i>
+              </button>
+              <div class="faq-answer">
+                <p class="text-sm text-muted leading-relaxed pb-5">
+                  Una descripción breve del problema, los documentos principales disponibles y el objetivo buscado. Con eso realizamos un diagnóstico inicial más preciso y orientado a su situación.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="faq-item">
+              <button class="faq-trigger w-full flex items-center justify-between gap-4 py-5 text-left" aria-expanded="false">
+                <span class="text-sm font-medium text-carbon">¿Qué significa que tienen alianza con Veraz | Equifax?</span>
+                <i data-lucide="plus" class="faq-plus flex-shrink-0" style="width:18px;height:18px;color:#c9a96e;"></i>
+              </button>
+              <div class="faq-answer">
+                <p class="text-sm text-muted leading-relaxed pb-5">
+                  Contamos con un convenio de colaboración que nos permite intimar por las deudas en mora tardía, previo análisis de la documentación y sin recurrir a la vía judicial. Si el deudor no regulariza la deuda, se registra en el Buró de Crédito y se afecta su Score Crediticio.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="faq-item">
+              <button class="faq-trigger w-full flex items-center justify-between gap-4 py-5 text-left" aria-expanded="false">
+                <span class="text-sm font-medium text-carbon">¿Cómo se define la estrategia para cada caso?</span>
+                <i data-lucide="plus" class="faq-plus flex-shrink-0" style="width:18px;height:18px;color:#c9a96e;"></i>
+              </button>
+              <div class="faq-answer">
+                <p class="text-sm text-muted leading-relaxed pb-5">
+                  Se evalúan hechos, prueba disponible, riesgos y plazos. Luego se propone un plan de acción con alternativas y recomendación principal, ajustado a los objetivos del cliente.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="faq-item">
+              <button class="faq-trigger w-full flex items-center justify-between gap-4 py-5 text-left" aria-expanded="false">
+                <span class="text-sm font-medium text-carbon">¿Atienden tanto personas como empresas?</span>
+                <i data-lucide="plus" class="faq-plus flex-shrink-0" style="width:18px;height:18px;color:#c9a96e;"></i>
+              </button>
+              <div class="faq-answer">
+                <p class="text-sm text-muted leading-relaxed pb-5">
+                  Sí. Trabajamos con clientes particulares, profesionales y organizaciones que necesiten proteger o recuperar valor patrimonial, sin distinción de escala.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ 5 -->
+            <div class="faq-item">
+              <button class="faq-trigger w-full flex items-center justify-between gap-4 py-5 text-left" aria-expanded="false">
+                <span class="text-sm font-medium text-carbon">¿Cuál es el tiempo de respuesta?</span>
+                <i data-lucide="plus" class="faq-plus flex-shrink-0" style="width:18px;height:18px;color:#c9a96e;"></i>
+              </button>
+              <div class="faq-answer">
+                <p class="text-sm text-muted leading-relaxed pb-5">
+                  El objetivo operativo es responder dentro de las 24 horas hábiles, priorizando según la criticidad del asunto informado en la consulta.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ 6 -->
+            <div class="faq-item">
+              <button class="faq-trigger w-full flex items-center justify-between gap-4 py-5 text-left" aria-expanded="false">
+                <span class="text-sm font-medium text-carbon">¿Puedo adjuntar documentación en el formulario?</span>
+                <i data-lucide="plus" class="faq-plus flex-shrink-0" style="width:18px;height:18px;color:#c9a96e;"></i>
+              </button>
+              <div class="faq-answer">
+                <p class="text-sm text-muted leading-relaxed pb-5">
+                  Sí. Puede adjuntar archivos en formatos habituales (PDF, Word, imágenes) para facilitar una primera lectura técnica del caso antes de la consulta.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ 7 -->
+            <div class="faq-item">
+              <button class="faq-trigger w-full flex items-center justify-between gap-4 py-5 text-left" aria-expanded="false">
+                <span class="text-sm font-medium text-carbon">¿Es posible contactar directamente por WhatsApp?</span>
+                <i data-lucide="plus" class="faq-plus flex-shrink-0" style="width:18px;height:18px;color:#c9a96e;"></i>
+              </button>
+              <div class="faq-answer">
+                <p class="text-sm text-muted leading-relaxed pb-5">
+                  Sí. El canal de WhatsApp está disponible para consultas rápidas y coordinación inicial. Es el canal más ágil para resolver dudas previas a una consulta formal.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CTA FINAL
+    ============================================================ -->
+    <section id="cta-final" class="py-20 md:py-28" style="background:#1a1a1a;">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="eyebrow" data-anim>Próximo paso</span>
+        <h2 class="text-3xl sm:text-4xl mb-6 leading-snug" data-anim style="--d:0.1s;">
+          ¿Necesita una estrategia legal concreta para su caso?
+        </h2>
+        <p class="text-base mb-10 leading-relaxed max-w-2xl mx-auto" style="color:rgba(255,255,255,0.65);" data-anim style="--d:0.2s">
+          Comparta su situación hoy y reciba una lectura profesional orientada a proteger valor, reducir riesgo y definir los próximos pasos con claridad.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center" data-anim style="--d:0.3s">
+          <a href="#contacto" class="btn-gold">
+            <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+            Iniciar diagnóstico
+          </a>
+          <a href="https://wa.me/5493794789327" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-content: center; gap-2 px-6 py-3 rounded-lg text-sm font-medium min-h-11 transition-colors"
+             style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);color:white;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;justify-content:center;"
+             onmouseover="this.style.background='rgba(255,255,255,0.14)'"
+             onmouseout="this.style.background='rgba(255,255,255,0.08)'">
+            <i data-lucide="message-circle" style="width:16px;height:16px;"></i>
+            Hablar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONTACTO
+    ============================================================ -->
+    <section id="contacto" class="py-20 md:py-28 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-16 items-start">
+
+          <!-- Left -->
+          <div>
+            <span class="eyebrow" data-anim>Contacto</span>
+            <h2 class="text-3xl sm:text-4xl text-carbon mb-4 leading-snug" data-anim style="--d:0.1s">
+              Hablemos de su caso
+            </h2>
+            <p class="text-base text-muted leading-relaxed mb-10" data-anim style="--d:0.2s">
+              Complete el formulario con un resumen de su situación. Analizamos su caso y proponemos una estrategia legal accionable, priorizada por impacto y urgencia.
+            </p>
+
+            <!-- Contact Items -->
+            <div class="flex flex-col gap-6 mb-10" data-anim style="--d:0.3s">
+
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                     style="background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.25);">
+                  <i data-lucide="mail" style="width:16px;height:16px;color:#c9a96e;stroke-width:1.5;"></i>
+                </div>
+                <div>
+                  <div class="text-xs uppercase tracking-widest text-muted mb-1">Correo</div>
+                  <a href="mailto:consultas@pontyasociados.com.ar" class="text-sm text-carbon hover:text-gold-dark transition-colors" style="color:#1a1a1a;">
+                    consultas@pontyasociados.com.ar
+                  </a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                     style="background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.25);">
+                  <i data-lucide="phone" style="width:16px;height:16px;color:#c9a96e;stroke-width:1.5;"></i>
+                </div>
+                <div>
+                  <div class="text-xs uppercase tracking-widest text-muted mb-1">Teléfono</div>
+                  <a href="tel:+5493794789327" class="text-sm text-carbon hover:text-gold-dark transition-colors" style="color:#1a1a1a;">
+                    +54 9 379 478-9327
+                  </a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                     style="background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.25);">
+                  <i data-lucide="map-pin" style="width:16px;height:16px;color:#c9a96e;stroke-width:1.5;"></i>
+                </div>
+                <div>
+                  <div class="text-xs uppercase tracking-widest text-muted mb-1">Ubicación</div>
+                  <span class="text-sm text-carbon">Corrientes, República Argentina</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- WhatsApp Note Box -->
+            <div class="rounded-xl p-5" style="background:rgba(201,169,110,0.07);border:1px solid rgba(201,169,110,0.2);" data-anim style="--d:0.4s">
+              <p class="text-sm text-muted leading-relaxed mb-4">
+                Canal más ágil para consultas rápidas y coordinación de reuniones previas a la consulta formal.
+              </p>
+              <a href="https://wa.me/5493794789327" target="_blank" rel="noopener noreferrer" class="btn-outline">
+                <i data-lucide="message-circle" style="width:16px;height:16px;"></i>
+                Escribir por WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <!-- Right — Form -->
+          <div data-anim="right" style="--d:0.1s">
+            <div id="form-container">
+              <form id="contact-form" class="flex flex-col gap-5" novalidate>
+
+                <!-- Nombre -->
+                <div>
+                  <label for="nombre" class="block text-xs font-medium text-carbon mb-2 uppercase tracking-wider" style="font-size:0.7rem;letter-spacing:0.1em;">
+                    Nombre completo <span style="color:#c9a96e;">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    required
+                    autocomplete="name"
+                    class="form-input"
+                    placeholder="Su nombre completo"
+                  />
+                </div>
+
+                <!-- Email -->
+                <div>
+                  <label for="email" class="block text-xs font-medium text-carbon mb-2 uppercase tracking-wider" style="font-size:0.7rem;letter-spacing:0.1em;">
+                    Correo electrónico <span style="color:#c9a96e;">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    autocomplete="email"
+                    class="form-input"
+                    placeholder="correo@ejemplo.com"
+                  />
+                </div>
+
+                <!-- Área -->
+                <div>
+                  <label for="area" class="block text-xs font-medium text-carbon mb-2 uppercase tracking-wider" style="font-size:0.7rem;letter-spacing:0.1em;">
+                    Área de consulta <span style="color:#c9a96e;">*</span>
+                  </label>
+                  <select
+                    id="area"
+                    name="area"
+                    required
+                    class="form-input"
+                    style="appearance:none;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b6b6b' stroke-width='1.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E\");background-repeat:no-repeat;background-position:right 0.75rem center;padding-right:2.5rem;cursor:pointer;"
+                  >
+                    <option value="">Seleccionar área...</option>
+                    <option value="cobranzas">Cobranzas</option>
+                    <option value="litigios">Litigios</option>
+                    <option value="negociaciones">Negociaciones</option>
+                    <option value="sucesiones">Sucesiones</option>
+                    <option value="plan-patrimonial">Plan Patrimonial</option>
+                    <option value="compliance">Compliance</option>
+                  </select>
+                </div>
+
+                <!-- Descripción -->
+                <div>
+                  <label for="descripcion" class="block text-xs font-medium text-carbon mb-2 uppercase tracking-wider" style="font-size:0.7rem;letter-spacing:0.1em;">
+                    Descripción del caso <span style="color:#c9a96e;">*</span>
+                  </label>
+                  <textarea
+                    id="descripcion"
+                    name="descripcion"
+                    rows="4"
+                    required
+                    class="form-input"
+                    style="resize:vertical;min-height:100px;"
+                    placeholder="Describa brevemente su situación, el problema principal y el objetivo que busca resolver..."
+                  ></textarea>
+                </div>
+
+                <!-- File Upload -->
+                <div>
+                  <label for="doc-upload" class="block text-xs font-medium text-carbon mb-2 uppercase tracking-wider" style="font-size:0.7rem;letter-spacing:0.1em;">
+                    Documentación (opcional)
+                  </label>
+                  <label for="doc-upload" class="flex items-center gap-3 w-full px-4 py-3 rounded-lg cursor-pointer transition-colors"
+                         style="border:1px dashed rgba(201,169,110,0.4);background:white;min-height:44px;"
+                         onmouseover="this.style.borderColor='rgba(201,169,110,0.65)';this.style.background='rgba(201,169,110,0.03)'"
+                         onmouseout="this.style.borderColor='rgba(201,169,110,0.4)';this.style.background='white'">
+                    <i data-lucide="paperclip" style="width:16px;height:16px;color:#c9a96e;flex-shrink:0;"></i>
+                    <span id="file-label-text" class="text-sm text-muted">Adjuntar PDF, Word o imagen</span>
+                  </label>
+                  <input
+                    type="file"
+                    id="doc-upload"
+                    name="doc-upload"
+                    accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                    class="sr-only"
+                  />
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="btn-gold w-full mt-2">
+                  Solicitar diagnóstico legal →
+                </button>
+
+              </form>
+            </div>
+
+            <!-- Success State -->
+            <div id="form-success" style="display:none;" class="flex flex-col items-center justify-center text-center py-16 gap-4">
+              <div class="w-16 h-16 rounded-full flex items-center justify-center mb-2"
+                   style="background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.3);">
+                <i data-lucide="check-circle" style="width:28px;height:28px;color:#c9a96e;stroke-width:1.5;"></i>
+              </div>
+              <h3 class="text-xl text-carbon font-serif font-semibold">Consulta recibida</h3>
+              <p class="text-sm text-muted leading-relaxed max-w-xs">
+                Analizaremos su caso y responderemos dentro de las 24 horas hábiles.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer style="background:#1a1a1a;" class="py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+          <span class="font-serif text-xl tracking-wider font-semibold" style="color:rgba(255,255,255,0.9);">PONT</span>
+          <span class="w-px h-5" style="background:rgba(201,169,110,0.3);"></span>
+          <span class="text-xs uppercase tracking-widest pl-px" style="color:rgba(255,255,255,0.4);letter-spacing:0.15em;font-family:Calibri,'Segoe UI',system-ui,sans-serif;">Estudio Jurídico</span>
+        </div>
+
+        <!-- Legal Links -->
+        <div class="flex items-center gap-5 flex-wrap justify-center">
+          <a href="#" class="text-xs transition-colors" style="color:rgba(255,255,255,0.35);"
+             onmouseover="this.style.color='#c9a96e'" onmouseout="this.style.color='rgba(255,255,255,0.35)'">
+            Términos y condiciones
+          </a>
+          <span style="color:rgba(255,255,255,0.15);">·</span>
+          <a href="#" class="text-xs transition-colors" style="color:rgba(255,255,255,0.35);"
+             onmouseover="this.style.color='#c9a96e'" onmouseout="this.style.color='rgba(255,255,255,0.35)'">
+            Privacidad
+          </a>
+          <span style="color:rgba(255,255,255,0.15);">·</span>
+          <a href="#" class="text-xs transition-colors" style="color:rgba(255,255,255,0.35);"
+             onmouseover="this.style.color='#c9a96e'" onmouseout="this.style.color='rgba(255,255,255,0.35)'">
+            Registro de marca
+          </a>
+        </div>
+
+        <!-- Copyright -->
+        <div class="text-xs" style="color:rgba(255,255,255,0.3);font-family:Calibri,'Segoe UI',system-ui,sans-serif;">
+          &copy; 2025 Pont
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    // Init Lucide icons
+    lucide.createIcons();
+
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 24);
+    }, { passive: true });
+
+    // Scroll reveal
+    const animObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          animObs.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: '-60px' });
+    document.querySelectorAll('[data-anim]').forEach(el => animObs.observe(el));
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    let menuOpen = false;
+
+    menuBtn.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('open', menuOpen);
+      document.body.style.overflow = menuOpen ? 'hidden' : '';
+      menuBtn.setAttribute('aria-expanded', menuOpen);
+      const menuIcon = menuBtn.querySelector('[data-lucide="menu"]');
+      const xIcon = menuBtn.querySelector('[data-lucide="x"]');
+      if (menuIcon) menuIcon.style.display = menuOpen ? 'none' : '';
+      if (xIcon) xIcon.style.display = menuOpen ? '' : 'none';
+    });
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        menuOpen = false;
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+        menuBtn.setAttribute('aria-expanded', false);
+        const menuIcon = menuBtn.querySelector('[data-lucide="menu"]');
+        const xIcon = menuBtn.querySelector('[data-lucide="x"]');
+        if (menuIcon) menuIcon.style.display = '';
+        if (xIcon) xIcon.style.display = 'none';
+      });
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && menuOpen) menuBtn.click();
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+        trigger.setAttribute('aria-expanded', !isOpen);
+      });
+    });
+
+    // Método scroll progress
+    function updateMetodoProg() {
+      const sec = document.getElementById('metodo');
+      const bar = document.getElementById('metodo-bar');
+      if (!sec || !bar) return;
+      const rect = sec.getBoundingClientRect();
+      const prog = Math.min(Math.max((window.innerHeight - rect.top) / (rect.height + window.innerHeight * 0.4), 0), 1);
+      bar.style.transform = `scaleY(${prog})`;
+    }
+    window.addEventListener('scroll', updateMetodoProg, { passive: true });
+    updateMetodoProg();
+
+    // Contact form
+    const form = document.getElementById('contact-form');
+    const formContainer = document.getElementById('form-container');
+    const formSuccess = document.getElementById('form-success');
+    if (form) {
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        if (formContainer) formContainer.style.display = 'none';
+        if (formSuccess) formSuccess.style.display = 'flex';
+        // Re-init lucide for new icons in success state
+        lucide.createIcons();
+      });
+    }
+
+    // File upload display
+    const fileInput = document.getElementById('doc-upload');
+    const fileLabel = document.getElementById('file-label-text');
+    if (fileInput && fileLabel) {
+      fileInput.addEventListener('change', () => {
+        fileLabel.textContent = fileInput.files[0]?.name ?? 'Adjuntar PDF, Word o imagen';
+      });
+    }
+
+    // Smooth scroll for all anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const href = a.getAttribute('href');
+        if (href === '#') return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
